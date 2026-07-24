@@ -1,22 +1,23 @@
-# Welcome to the MacOSCleaner Wiki
+MacOSCleaner is a native macOS utility for reclaiming disk space, uninstalling applications, and managing system resources.
 
-Welcome to the official documentation for **MacOSCleaner**.
+Built with SwiftUI for Apple Silicon. No telemetry. No background daemons.
 
-MacOSCleaner is a modern, native macOS application built with SwiftUI that helps you reclaim disk space, uninstall applications completely, analyze storage usage, and keep your Mac clean without compromising safety or privacy.
+## Features
 
-## About the Project
+- **[[Smart Cleanup]]** — scans 40+ categories of caches, logs, dev artifacts, and junk files
+- **[[Disk Space Analyzer]]** — visual breakdown of any folder by file type and size
+- **[[Application Uninstaller]]** — deep residual detection with confidence scoring
+- **[[Process Manager]]** — monitor and terminate processes with protection rules
+- **[[Startup Services]]** — manage LaunchAgents and LaunchDaemons
+- **[[Apple Intelligence]]** — on-device AI explanations for cleanup candidates
+- **[[Cleanup Categories]]** — caches, browsers, IDEs, messengers, system logs, and more
 
-MacOSCleaner is designed to provide a fast, transparent, and privacy-first cleaning experience.
+## Quick Start
 
-### Key Features
+[[Installation]] → [[Getting Started]]
 
-* 🧹 Smart Cleanup with **54 cleanup categories**
-* 📁 Disk Space Analyzer for visual storage inspection
-* 🗑️ Deep Application Uninstaller with leftover detection
-* ⚡ Process Manager
-* 🚀 Startup Services Manager
-* 🤖 Apple Intelligence integration
-* 🎨 Modern Liquid Glass interface
-* 🔒 Privacy-first (no telemetry, no background services)
-* 🍎 Native SwiftUI application optimized for Apple Silicon
+## Resources
 
+- [Source Code](https://github.com/AlexTkDev/MacOSCleaner)
+- [Releases](https://github.com/AlexTkDev/MacOSCleaner/releases)
+- [Issues](https://github.com/AlexTkDev/MacOSCleaner/issues)

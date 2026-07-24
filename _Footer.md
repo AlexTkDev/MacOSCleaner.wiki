@@ -1,0 +1,1 @@
+[Home](https://github.com/AlexTkDev/MacOSCleaner) · [GitHub](https://github.com/AlexTkDev/MacOSCleaner) · [Issues](https://github.com/AlexTkDev/MacOSCleaner/issues) · [Releases](https://github.com/AlexTkDev/MacOSCleaner/releases) · [Discussions](https://github.com/AlexTkDev/MacOSCleaner/discussions)
