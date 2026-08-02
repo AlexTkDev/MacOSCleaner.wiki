@@ -1,54 +1,63 @@
-Smart Cleanup covers 40+ categories. Below are the groups:
+Cleanup categories group files of the same kind. Every category is scanned in parallel; scan results are grouped by category and shown with a risk badge.
 
-## Caches
+## Default Categories
 
-- **App Caches** — Google, Homebrew, CocoaPods, pip, npm, yarn, pnpm, Go, SwiftPM, JetBrains, Discord, Slack, Spotify, Adobe, Microsoft Teams, and more
-- **Browser Caches** — Safari, Chrome, Firefox, Edge, Brave, Arc, Opera, Vivaldi, and WebKit
-- **System Caches** — `/Library/Caches`, WebKit, font caches
-- **Dynamic Discovery** — detects Electron app caches not in the static list
+| Category | Description |
+|---|---|
+| App Caches | Per-app regenerable caches |
+| System Caches | System-level temporary data |
+| User Logs | Logs under `~/Library/Logs` |
+| System Logs | Logs under `/Library/Logs` and `/var/log` |
+| Browser Caches | Safari, Chrome, Firefox, Edge caches |
+| Developer Caches | Xcode DerivedData, iOS DeviceSupport, simulators |
+| Trash | Recoverable trash contents |
+| Xcode Derived Data | Build artifacts |
+| iOS Device Support | iOS symbol data |
+| Swift Playgrounds | Playground caches |
+| Simulator Data | iOS simulator runtime data |
+| Photos Trash | Recently deleted photos |
+| Mail Downloads | Mail attachments |
+| Font Cache | Font rendering caches |
+| DNS Cache | System DNS cache |
+| Docker | Docker images, containers, volumes, build cache |
+| Homebrew | Cleanup logs, downloads cache |
+| .DS_Store | Desktop metadata files |
+| Maven | `~/.m2` repository |
+| Go | Module cache and build cache |
+| Rust | Cargo registry and target dirs |
+| Flutter/Dart | `.dart_tool`, build artifacts |
+| NPM/Node | npm cache, `node_modules` |
+| Pip | pip cache |
+| Android | Gradle and Android caches |
+| Xamarin | Xamarin build data |
+| iCloud Documents | Desktop & Documents sync cache |
+| Voice Memos | Voice Memo recordings |
+| GarageBand/Logic | Audio plugin caches and patches |
+| iMovie/Final Cut | Video library caches |
+| Sleep Image | Hibernation file |
+| Time Machine Snapshots | Local snapshots |
 
-## Messaging & Media
+## Personal & Opt-In Categories
 
-Telegram, Slack, Discord, Signal, Zoom, WhatsApp, WeChat, and Messages attachments.
+These categories hold personal content and are **never selected automatically**:
 
-## IDE & Developer
+- **Orphaned Remnants** — leftover files from deleted apps
+- **Old Backups** — backup copies of the user's own files
+- **AI/LLM Model Stores** — downloaded model weights for Ollama, Hugging Face, LM Studio, Jan, mlx, torch, whisper, vLLM, stable-diffusion and similar tools
+- **Installer Packages** — `.pkg`/`.dmg` files downloaded by the user
+- **Messages Attachments** — attachments stored in Messages
 
-- **Xcode** — DerivedData, simulators, archived frameworks, preview data
-- **Android** — Android Studio caches, SDK temporary files
-- **IDEs** — JetBrains, VS Code, Cursor, and others
-- **Package Managers** — Homebrew, npm, pip, Go, SwiftPM, Cargo, Carthage, CocoaPods
-- **Gradle/Maven** — `~/.gradle`, `~/.m2`, `~/.mvn`
-- **Flutter/Dart** — `.dart_tool` directories in projects
+The user must explicitly select these categories (and confirm) for them to be included in cleanup.
 
-## System
+## Path Purposes
 
-- **User Logs** — `~/Library/Logs`
-- **System Logs** — `/Library/Logs`
-- **Crash Reports** — diagnostic and crash report files
-- **Mail Downloads** — Mail.app attachments and downloads
-- **Time Machine Snapshots** — local snapshots
-- **QuickLook Thumbnails** — cached file previews
-- **DNS Cache** — flushes DNS resolver cache
-- **Font Cache** — system font caches
+Every registered path is classified into a purpose that determines how the app may treat it:
 
-## Junk & Leftovers
+| Purpose | Meaning |
+|---|---|
+| `cache` | Regenerable, cleaned by default |
+| `app_data` | Uninstall-only, never touched by cleanup |
+| `shared` | Shared with other apps, never automatic |
+| `user_content` | Personal content, opt-in only |
 
-- **Orphaned Remnants** — files left by already-uninstalled apps
-- `.DS_Store` — Finder metadata files
-- `__MACOSX` — archive resource fork folders
-- **Broken Symlinks** — dangling symbolic links
-- **Old Installers** — `.dmg` and `.pkg` files in common locations
-- **Large Files** — old files above a configurable threshold
-- **Duplicate Files** — potential duplicate content
-- **Unused Apps** — applications not launched in 180+ days
-
-## Media & Creative
-
-- GarageBand / Logic Pro project files and caches
-- iMovie / Final Cut Pro render files and libraries
-- Voice Memos recordings
-- Photos cache
-
-## Optional (off by default)
-
-iCloud Documents, Sleep Image, Voice Memos, GarageBand/Logic, iMovie/Final Cut, Maven, Go cache, Flutter/Dart tools, `.DS_Store`.
+The registry database (1,770 paths, 251 apps, 66 toolchains) is described in [[Architecture]].

@@ -1,13 +1,11 @@
 The following items are planned for future releases, based on project documentation and development plans.
 
-## 2.1.0
+## 2.2.0
 
-- **AppIntents & Siri** — manage cleanup and get storage status through system commands and voice
-- **Duplicate File Finder** — SHA-256 / BLAKE3 based duplicate detection with smart auto-selection
-- **Treemap Visualization** — replace the dashboard chart with a native macOS treemap
+- **Treemap Visualization** — replace the dashboard rings chart with a native macOS treemap
 - **Maintenance Scripts** — on-demand system maintenance (`periodic`, DNS cache, Spotlight reindex)
 - **Deeper AI Risk Assessment** — automatic risk evaluation for cleanup candidates
-- **macOS 27 HIG Polish** — Liquid Glass refinement, improved sidebar, process view fixes
+- **macOS 27 HIG Polish** — Liquid Glass refinement, process view fixes
 
 ## Future
 

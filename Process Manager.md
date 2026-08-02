@@ -1,52 +1,29 @@
-Monitor and manage running processes.
+The Process Manager lists running processes and lets you monitor or terminate them.
+
+## Process List
+
+Shows process name, CPU usage, memory usage, and thread count. The list refreshes automatically at a configurable interval.
 
 ## Views
 
-- **Flat** — all processes in a single sorted list
-- **Grouped** — processes grouped by application (groups multiple PIDs under the same app)
+- **Flat** — all processes in a single list
+- **Grouped** — processes grouped by their owning application
 
 ## Sorting
 
-Sort by CPU usage, memory, name, or thread count. The sort option is persisted in Settings.
+Click any column header to sort by name, CPU, memory, or threads.
 
-## Process Information
+## Terminating Processes
 
-Each process shows:
+Select a process and use the **Terminate** button to send a termination request, or the **Force Kill** button for stubborn processes. Confirmation is required before any process is terminated.
 
-- Name and PID
-- Path and bundle ID
-- CPU percentage
-- Memory usage
-- Thread count
-- Uptime
-- User
+## Protection
 
-## Actions
+- **Whitelist** — processes that must never be terminated
+- **Blacklist** — processes marked for quick termination, with an optional auto-kill flag
 
-- **Terminate** — sends SIGTERM
-- **Force Kill** — sends SIGKILL
-- **Terminate All / Force Kill All** — applies to every process in a group
-- **Multiple Selection** — toggle edit mode, select several processes, then terminate or force kill
+Protected processes show a shield icon and cannot be terminated.
 
-## Safety
+## System Processes
 
-Critical system processes are protected by `ProcessSafetyPolicy`:
-
-- `kernel_task`, `launchd`, `WindowServer` and 20+ others are always blocked
-- Processes without a file path require extra confirmation
-- PID 0 and PID 1 can never be terminated
-
-## Whitelist and Blacklist
-
-- **Whitelist** — processes on this list are blocked from termination (use to protect important apps)
-- **Blacklist** — processes on this list can be terminated without extra confirmation
-
-Manage both lists through toolbar buttons. Lists are persisted locally.
-
-## Auto-Refresh
-
-Set a refresh interval in Settings (5s, 10s, 30s) or keep manual refresh. Manual is the default.
-
-## Apple Intelligence
-
-Click the sparkle icon to get an AI-generated explanation of any process.
+Processes owned by the system or by another user cannot be terminated. The list hides processes that cannot be inspected.

@@ -1,30 +1,31 @@
-Manage LaunchAgents and LaunchDaemons that run at system startup.
+Startup Services manages programs that launch automatically at login or system boot: LaunchAgents and LaunchDaemons.
 
 ## Scan
 
-Scans both user-level (`~/Library/LaunchAgents`) and system-level (`/Library/LaunchAgents`, `/Library/LaunchDaemons`) directories.
+The scanner reads LaunchAgents from user and system directories:
+
+- `~/Library/LaunchAgents`
+- `/Library/LaunchAgents`
+- `/Library/LaunchDaemons`
+- `/System/Library/LaunchAgents`
+- `/System/Library/LaunchDaemons`
+
+For each plist it reads the label, program path, arguments, and run conditions. Program paths are validated against the running system.
 
 ## Categories
 
-| Category | Description |
-|---|---|
-| My Services | User-specific agents in `~/Library/LaunchAgents` |
-| Third-party | Non-Apple services in `/Library` |
-| System | Apple-signed or system services |
-
-Use the filter bar to show one category at a time or view all.
+- **User** — personal services
+- **Third-party** — services installed by apps
+- **System** — macOS services (hidden by default)
 
 ## Actions
 
-- **Load** — enables a service for future logins
-- **Unload** — stops and disables a service (may request permissions via AppleScript)
+- **Load** — start the service now
+- **Unload** — stop the service now
+- **Enable/Disable** — load at login persistently
 
-When unloading, the app may prompt for admin permissions. This is handled through system-level authorization.
+Load and unload operations require confirmation and show permission prompts where needed.
 
-## Configuration
+## Diagnostics
 
-Customize System Vendors in Settings ([[Features#Settings]]) to protect specific prefixes from accidental modification. Any service whose name starts with a vendor prefix is treated as a system service.
-
-## Apple Intelligence
-
-Click the sparkle icon to get an AI-generated explanation of what any startup service does and whether it is safe to disable.
+Each service shows its program path and arguments. Invalid paths are highlighted so broken services can be identified.

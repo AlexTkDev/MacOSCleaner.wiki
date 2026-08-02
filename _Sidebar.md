@@ -8,6 +8,7 @@
 **Tools**
 
 - [[Smart Cleanup]]
+- [[Duplicate File Finder]]
 - [[Disk Space Analyzer]]
 - [[Application Uninstaller]]
 
@@ -15,6 +16,7 @@
 
 - [[Process Manager]]
 - [[Startup Services]]
+- [[Siri & Automation]]
 - [[Apple Intelligence]]
 
 **Reference**

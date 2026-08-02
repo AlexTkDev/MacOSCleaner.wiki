@@ -1,6 +1,10 @@
 ## Smart Cleanup
 
-Scans 40+ cleanup categories in parallel. Each category shows reclaimable space, a risk level, and individual file details. Users select what to delete and confirm. See [[Smart Cleanup]].
+Scans 56 categories in parallel using a database of 1,770 path definitions covering 251 apps and 66 CLI toolchains. Each category shows reclaimable space, a risk level, and individual file details. See [[Smart Cleanup]].
+
+## Duplicate File Finder
+
+Finds exact duplicate files using a staged pipeline: file size → 4 KB header hash → full SHA-256. Smart selection keeps the most appropriate copy by default. See [[Duplicate File Finder]].
 
 ## Disk Space Analyzer
 
@@ -8,15 +12,19 @@ Browse any folder and see files sorted by size. Filter by category (Videos, Audi
 
 ## Application Uninstaller
 
-Finds installed apps and scans for residual files using 30 evidence types. Supports drag-and-drop. Safe and Balanced scan modes. Results grouped by confidence. Includes post-uninstall verification and snapshot rollback. See [[Application Uninstaller]].
+Finds installed apps and orphaned remnants, scanning for residual files using 30 evidence types. Supports drag-and-drop. Safe and Balanced scan modes. Results grouped by confidence. See [[Application Uninstaller]].
+
+## Siri & Automation
+
+Native App Intents expose cleanup commands to Siri, Shortcuts, and Automator: clean developer caches, clean a specific category, get storage status, or run scheduled cleanup. See [[Siri & Automation]].
 
 ## Process Manager
 
-Displays running processes with CPU, memory, and thread info. Flat or Grouped view. Terminate or force-kill individual processes or groups. Whitelist and Blacklist prevent accidental termination. See [[Process Manager]].
+Displays running processes with CPU, memory, and thread info. Flat or Grouped view. Split button terminates or force-kills processes. Whitelist and Blacklist prevent accidental termination. See [[Process Manager]].
 
 ## Startup Services
 
-Scans LaunchAgents and LaunchDaemons from user and system directories. Categorizes into My Services, Third-party, and System. Load/unload with permission prompts. See [[Startup Services]].
+Scans LaunchAgents and LaunchDaemons from user and system directories. Categorizes into User, Third-party, and System services. Load/unload with permission prompts. See [[Startup Services]].
 
 ## Apple Intelligence
 
@@ -24,15 +32,23 @@ On-device AI explanations for files, processes, and startup services. Uses `Foun
 
 ## Dashboard
 
-Shows disk usage donut chart, system info (model, OS, CPU, RAM), cleanup history, and statistics.
+Shows disk usage activity rings, system info (model, OS, CPU, RAM), cleanup history, and statistics.
+
+## Localization
+
+The UI is fully translated into 10 languages: English, Deutsch, Español, Français, Italiano, 日本語, Português (Brasil), Русский, Українська, 简体中文. Dates and byte counts format per language.
 
 ## Settings
 
-- Theme: System / Light / Dark
-- Language: English, Русский, Українська, Español
-- Notifications, tooltips, auto-scan on startup
-- Process refresh interval and sort option
-- Uninstaller scan mode (Safe / Balanced)
-- Apple Intelligence toggle
-- Trash behavior (empty during cleanup, bypass trash, empty immediately)
-- Custom system vendors for startup services
+Modular sidebar with search:
+
+- **General** — theme, language, auto-scan, notifications, Full Disk Access
+- **Cleanup** — scan mode, Trash behavior
+- **Automation** — Siri, Shortcuts/Automator, custom Siri commands, Apple Intelligence
+- **Processes** — refresh interval, sort option
+- **Advanced** — related app files, Debug Mode, System Vendors
+- **About** — version, links
+
+## Smart Updates
+
+Automatic background check for new versions via GitHub Releases at startup. Can be checked manually from the app menu.

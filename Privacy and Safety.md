@@ -1,41 +1,44 @@
-## Privacy
+## No Telemetry
 
-- No telemetry, analytics, or usage tracking
-- No background daemons
-- All operations run locally on your device
-- The only network connection is a startup update check against the GitHub Releases API (can be disabled in Settings)
-- Apple Intelligence uses Apple's on-device `FoundationModels` — no data leaves your Mac
+The app performs no network activity except:
 
-## Safety
+- Checking for updates against the GitHub Releases API (at startup, with a manual menu item)
+- Optional link checks in the about window
 
-### Protected Paths
+No usage statistics, crash reports, or personal data are ever collected or transmitted.
 
-`SafetyManager` blocks deletion of critical system paths:
+## Local Processing
 
-- `/System`, `/usr`, `/bin`, `/sbin`, `/private`
-- `~/.ssh`, `~/.gnupg`
-- `~/Documents` (and other user data directories)
-- Browser user-data roots (logins, cookies, sessions are preserved)
+All scanning, hashing, and analysis happens locally:
 
-### File Deletion
+- Cleanup scans read local filesystem metadata only
+- Duplicate detection hashes files with CryptoKit on-device
+- Apple Intelligence explanations use the on-device `FoundationModels` API — no data leaves the machine
 
-- Smart Cleanup and App Uninstaller move files to Trash via `trashItem(at:)`
-- Files in Trash are recoverable by default
-- Permanent deletion ("Empty Trash During Cleanup", "Bypass Trash on Uninstall", "Empty Trash Immediately") is opt-in and clearly marked in the UI
+## Deletion Safety
 
-### Process Safety
+- Files are moved to Trash (recoverable), never permanently deleted, unless "Empty Trash During Cleanup" is enabled
+- `SafetyManager` blocks deletion of critical paths: `/System`, `/usr`, `/bin`, `/sbin`, `/etc`, `/var`, `/Applications` (core apps), `~/.ssh`, `~/.gnupg`, `~/Library/Keychains`, the running app bundle, and more
+- Symlinks are resolved and validated immediately before deletion
+- Script and configuration files are never executed
 
-`ProcessSafetyPolicy` protects critical system processes:
+## Consent
 
-- `kernel_task`, `launchd`, `WindowServer`, `loginwindow`, `Dock`, `Finder`, and 20+ others are always blocked
-- PID 0 and PID 1 can never be terminated
-- Users can create Whitelists (always protect) and Blacklists (allow termination)
+Nothing is deleted without explicit user action:
 
-### App Uninstaller
+- Risky categories are pre-unselected; personal-content categories (orphaned remnants, old backups, AI model stores, installer packages, Messages attachments) require explicit opt-in
+- Uninstall requires confirmation of the file list
+- Process termination and service load/unload require confirmation
+- Admin password is requested when elevated paths are involved
 
-- Apps are terminated before cleanup (graceful terminate → force-kill after 3s)
-- All residual file candidates are validated against `SafetyManager` before deletion
+## Permission Model
 
-### Permissions
+The app asks for the minimum permissions it needs:
 
-The app requests Full Disk Access at startup to scan system and user cache directories. It also requests Accessibility access if needed for managing startup services.
+- **Full Disk Access** — required to scan system cache directories
+- No network permissions are requested
+- No background daemons or launch agents are installed
+
+## Data on Disk
+
+The app stores only settings (UserDefaults) and scan history. No user file content is stored or copied.

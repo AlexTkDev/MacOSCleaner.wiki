@@ -1,16 +1,17 @@
 MacOSCleaner is a native macOS utility for reclaiming disk space, uninstalling applications, and managing system resources.
 
-Built with SwiftUI for Apple Silicon. No telemetry. No background daemons.
+Built with SwiftUI for Apple Silicon. No telemetry. No background daemons. Localized into 10 languages.
 
 ## Features
 
-- **[[Smart Cleanup]]** — scans 40+ categories of caches, logs, dev artifacts, and junk files
+- **[[Smart Cleanup]]** — scans 56 categories of caches, logs, dev artifacts, and junk files
+- **[[Duplicate File Finder]]** — finds exact duplicates via staged SHA-256 hashing
 - **[[Disk Space Analyzer]]** — visual breakdown of any folder by file type and size
 - **[[Application Uninstaller]]** — deep residual detection with confidence scoring
+- **[[Siri & Automation]]** — App Intents for Shortcuts, Siri, and Automator
 - **[[Process Manager]]** — monitor and terminate processes with protection rules
 - **[[Startup Services]]** — manage LaunchAgents and LaunchDaemons
 - **[[Apple Intelligence]]** — on-device AI explanations for cleanup candidates
-- **[[Cleanup Categories]]** — caches, browsers, IDEs, messengers, system logs, and more
 
 ## Quick Start
 

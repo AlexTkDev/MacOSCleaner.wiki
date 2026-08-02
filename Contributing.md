@@ -1,26 +1,40 @@
-Contributions are welcome. By contributing, you agree to the project's [Contributor License Agreement](https://github.com/AlexTkDev/MacOSCleaner/blob/main/CLA.md).
+## Code of Conduct
 
-## Process
+Be respectful and constructive. Harassment or discriminatory behavior is not tolerated.
+
+## Getting Started
 
 1. Fork the repository
-2. Create a feature branch
+2. Create a branch: `feature/your-feature`
 3. Make your changes
-4. Run the project locally and verify
+4. Run the build and verify nothing is broken
 5. Open a pull request
 
-## Guidelines
+## Development Workflow
 
-- Match the existing code style (Swift 6, SwiftUI, actors)
-- Use feature-oriented folder structure
-- Use OSLog for logging
-- All new cleanup paths must pass through `SafetyManager`
-- Preserve the Trash-first deletion approach
-- Minimize new dependencies
+- The Xcode project is generated with XcodeGen — edit `project.yml`, not the `.xcodeproj`
+- Build the `MacOSCleaner` scheme and run the app
+- Keep changes focused: one feature per PR
+- Follow the existing code style (Swift 6, actors for shared state, no global mutable state)
 
-## Reporting Issues
+## What to Work On
 
-Open an issue at [github.com/AlexTkDev/MacOSCleaner/issues](https://github.com/AlexTkDev/MacOSCleaner/issues).
+Check the [issues page](https://github.com/AlexTkDev/MacOSCleaner/issues) and the [[Roadmap]] for open work. Good first issues are labeled accordingly.
 
-## License
+## Testing
 
-This project is dual-licensed under GPLv3 and a commercial license. See [LICENSE](https://github.com/AlexTkDev/MacOSCleaner/blob/main/LICENSE) for details.
+There is no automated test suite; verify behavior manually:
+
+- Run a cleanup scan and confirm results are grouped and risk-rated correctly
+- Uninstall a test app and confirm residual detection
+- Run a duplicate scan and confirm staging/hashing progress
+
+## Localization
+
+Translations live in `Resources/` (`.xcstrings`). Add or fix strings in your language; a PR with a completed locale is always welcome.
+
+## License & CLA
+
+The project is dual-licensed: **GPL-3.0 + Commons Clause 1.0**. See [LICENSE](https://github.com/AlexTkDev/MacOSCleaner/blob/main/LICENSE).
+
+Before your contribution can be merged you must sign the Contributor License Agreement ([CLA.md](https://github.com/AlexTkDev/MacOSCleaner/blob/main/CLA.md)). By signing it you agree to grant the project the rights needed to distribute your changes under the project license, and confirm you own the work you contribute.

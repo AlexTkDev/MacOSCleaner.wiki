@@ -1,39 +1,78 @@
-## Does the app collect my data?
+## What does MacOSCleaner do?
 
-No. There is no telemetry, analytics, or usage tracking. All operations run locally.
+Scans the system for caches, logs, and other removable content, lets you review everything before deleting, and provides an uninstaller, duplicate file finder, disk space analyzer, process manager, and startup services manager.
 
-## Does it connect to the internet?
+## Is it safe?
 
-Only to check for updates via the GitHub Releases API. This can be disabled in Settings.
+Everything is reviewed manually. Files are moved to Trash first (recoverable), critical system paths are blocked, and risky categories are pre-unselected. See [[Privacy and Safety]].
+
+## Does it need Full Disk Access?
+
+Yes. Full Disk Access is required to scan system cache directories. The app requests it on first launch. Without it, scanning is limited to user-accessible paths.
+
+## Does it collect data?
+
+No telemetry. The only network access is the update check against GitHub Releases. Apple Intelligence explanations run on-device. See [[Privacy and Safety]].
+
+## Which macOS versions are supported?
+
+macOS 26.0 or later, Apple Silicon only.
+
+## Why 26.0+? What about older Macs?
+
+The app relies on Swift 6 concurrency features and, for AI explanations, the `FoundationModels` framework, which requires macOS 26.0. Older macOS versions are not supported.
+
+## Does it require Apple Intelligence / on-device models?
+
+No. AI explanations are optional and can be disabled in Settings. All other features work without it.
+
+## Can I use Siri or Shortcuts to run cleanup?
+
+Yes. See [[Siri & Automation]] for commands, and enable or disable each command in Settings → Automation.
 
 ## Can I undo a cleanup?
 
-Smart Cleanup moves files to Trash. You can restore them from the Trash before it is emptied. Permanent deletion requires enabling explicit settings.
+Files are moved to Trash, so they can be restored from Trash. If "Empty Trash During Cleanup" or "Empty Trash Immediately" is enabled, files are permanently deleted and cannot be restored.
 
-## Why does it need Full Disk Access?
+## What's the difference between Safe, Moderate, Dangerous, and Protected categories?
 
-To scan and clean system-level cache directories, user Library folders, and other locations that macOS restricts.
+- **Safe** — temporary data
+- **Moderate** — may affect app startup speed
+- **Dangerous** — may reset preferences or require re-login
+- **Protected** — system-protected, cannot be deleted
 
-## Why does it need Accessibility access?
+## How does the duplicate finder decide which file to keep?
 
-For managing LaunchAgents and LaunchDaemons in `/Library/LaunchDaemons` and similar system-level locations, which require elevated permissions.
+By default the "Keep Oldest" strategy keeps the file with the oldest modification date. You can switch to Keep Newest, select all, or override the selection per file. Only files with identical SHA-256 hashes are considered duplicates.
 
-## Does it work on Intel Macs?
+## Why can't I delete some startup services?
 
-The app targets Apple Silicon only. Intel Macs are not supported.
+System services (owned by macOS) are protected. Third-party services can be loaded or unloaded after confirmation.
 
-## What macOS version is required?
+## What happens if I block/unblock a process?
 
-macOS 26.0 or later.
+Whitelisted processes can never be terminated. Blacklisted processes are marked for quick termination, optionally with auto-kill.
 
-## Can I add custom cleanup paths?
+## The app says "AI/LLM model stores" is not selected. Why?
 
-Not currently. Cleanup paths are embedded as static Swift arrays. A custom path feature is not implemented.
+Model weights downloaded by tools like Ollama or LM Studio are your personal data. The category is opt-in: it must be explicitly selected, and individual files confirmed, before anything is removed.
 
-## Does it clean RAM or free up inactive memory?
+## Where does the app get its data about apps?
 
-No. The app focuses on disk space, not memory management.
+From a bundled registry database (1,770 path definitions for 251 apps and 66 toolchains) plus live filesystem evidence. See [[Architecture]].
 
-## Where are logs stored?
+## Is the uninstaller complete for every app?
 
-The app uses OSLog. Open Console.app and filter by subsystem `input.MacOSCleaner`.
+No. Some apps have known difficult-to-remove components. The uninstaller shows a difficulty rating (Critical/High/Medium/Low) per app so you can decide whether manual review is needed.
+
+## Can I translate the app?
+
+The UI is localized into 10 languages: English, Deutsch, Español, Français, Italiano, 日本語, Português (Brasil), Русский, Українська, 简体中文. Pull requests adding or fixing translations are welcome. See [[Contributing]].
+
+## How do I report a bug or suggest a feature?
+
+Open an issue at [github.com/AlexTkDev/MacOSCleaner/issues](https://github.com/AlexTkDev/MacOSCleaner/issues).
+
+## Is there a paid version?
+
+No. The app is open source under the GPL-3.0 + Commons Clause license. See the [LICENSE](https://github.com/AlexTkDev/MacOSCleaner/blob/main/LICENSE).

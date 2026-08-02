@@ -1,3 +1,17 @@
+## 2.1.0
+
+Siri & Shortcuts automation, duplicate file finder, expanded path database, and redesigned settings.
+
+- **Siri & Shortcuts** — App Intents for cleanup commands, storage status, and scheduled cleanup; individual command toggles and custom Siri phrases in Settings
+- **Duplicate File Finder** — exact duplicate detection via staged SHA-256 hashing with smart selection (Keep Oldest/Newest)
+- **Expanded database** — 1,770 path definitions for 251 apps and 66 CLI toolchains with path purposes (cache / app data / shared / user content)
+- **AI/LLM model stores** — new opt-in category for Ollama, Hugging Face, LM Studio, Jan, mlx, torch and similar tools; review-only, never auto-selected
+- **Redesigned Settings** — categorized sidebar (General, Cleanup, Automation, Processes, Advanced, About) with search
+- **Uninstaller improvements** — orphan remnant detection, helper-app collapsing, per-app difficulty ratings
+- **Dashboard** — new disk usage rings chart
+- **Top navigation bar** instead of sidebar
+- **Localization** — now 10 languages: English, Deutsch, Español, Français, Italiano, 日本語, Português (Brasil), Русский, Українська, 简体中文
+
 ## 2.0.0
 
 Major rewrite with Liquid Glass UI, Apple Intelligence, and new features.

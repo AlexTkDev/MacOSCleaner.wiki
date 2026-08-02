@@ -1,45 +1,19 @@
-On-device AI explanations that help you decide what is safe to remove.
-
-## Requirements
-
-- macOS 26.0+
-- Apple Silicon (M1 or later)
-- Apple Intelligence enabled in System Settings
-- The feature toggle must be enabled in MacOSCleaner Settings
+Apple Intelligence provides on-device AI explanations for cleanup candidates, processes, and startup services.
 
 ## How It Works
 
-Uses `FoundationModels` — Apple's local AI framework. All processing happens on-device. No data leaves your Mac.
+When enabled, the app sends a description of a file, process, or service to the on-device `FoundationModels` API (available on macOS 26.0+). The model generates a short, plain-language explanation of what the item is and whether it is safe to remove.
 
-When you click the sparkle icon (✨) next to any item, the app sends a brief prompt to the local language model:
+## Requirements
 
-- **Cleanup items** — explains what the file or cache is and whether it is safe to delete
-- **Disk Analyzer files** — describes the file type and typical purpose
-- **Applications** — explains what the app does, whether it is system or third-party
-- **Related files** — explains why a file is associated with an app and the deletion risk
-- **Processes** — describes the process and whether it is safe to terminate
-- **Startup Services** — explains what the agent does and whether it is safe to disable
-
-## Language Support
-
-Prompts are optimized in English for model reasoning. Responses are delivered in your selected UI language:
-
-- English
-- Русский
-- Українська
-- Español
-
-## Status
-
-The AI section in Settings shows the model status:
-
-| Status | Meaning |
-|---|---|
-| Ready | Model is available and loaded |
-| Downloading | Model is being downloaded |
-| Not Enabled | Apple Intelligence is off in System Settings |
-| Unsupported Device | Not running on Apple Silicon |
+- macOS 26.0 or later
+- Apple Silicon
+- On-device models must be downloaded in System Settings (Apple Intelligence)
 
 ## Privacy
 
-The app sends only the file path, name, and size to the local model. No network request is made. The entire feature can be disabled in Settings.
+Inference happens entirely on-device. No data leaves the machine, no network connection is required.
+
+## Enabling
+
+Toggle **AI Suggestions** in Settings → Automation. Explanations appear next to scan results in [[Smart Cleanup]], [[Process Manager]], and [[Startup Services]].

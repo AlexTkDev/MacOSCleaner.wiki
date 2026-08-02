@@ -1,0 +1,59 @@
+## Siri & Automation
+
+MacOSCleaner exposes its cleanup capabilities through **App Intents**, making them available to Siri, Shortcuts, and Automator.
+
+## Commands
+
+### Clean Developer Caches
+
+Removes Xcode, package manager, and Docker caches.
+
+```text
+"Clean developer caches in [MacOSCleaner]"
+```
+
+Optional parameter to target a subset: Xcode, Package Managers, Docker, or everything.
+
+### Clean Category
+
+Cleans a specific category:
+
+```text
+"Clean files in [MacOSCleaner]"
+```
+
+Supported categories: App Caches, System Caches, User Logs, Xcode, Browser Caches, Orphaned Remnants, Time Machine Snapshots, Large Files.
+
+### Get Storage Status
+
+Reports free and used disk space, plus Trash size:
+
+```text
+"Get storage status in [MacOSCleaner]"
+```
+
+### Run Scheduled Cleanup
+
+A restricted cleanup for unattended use:
+
+```text
+"Run scheduled cleanup in [MacOSCleaner]"
+```
+
+- Runs only safe categories (app caches, user logs, system caches, browser caches)
+- Has a `dryRun` parameter to preview what would be cleaned
+- Never runs orphan detection or any heuristic uninstall logic unattended
+- Trash is not emptied
+
+## Settings
+
+In Settings → Automation:
+
+- **Siri / Shortcuts / Automator** — enable all commands with one toggle
+- Per-command toggles to enable or disable individual commands
+- **Custom Siri Commands** — add your own phrases; define the command, arguments, and whether it needs confirmation
+- **Apple Intelligence** — toggle AI explanations (see [[Apple Intelligence]])
+
+## Behavior
+
+Each command runs the real cleanup engine with the same safety rules as the UI: dangerous categories are excluded from automatic runs, and deletions go to Trash. Confirmation is requested for commands that modify the system, unless the custom command is defined without it.
