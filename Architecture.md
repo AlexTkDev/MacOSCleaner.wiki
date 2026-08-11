@@ -26,7 +26,7 @@ Each feature is a self-contained module:
 
 ## Domains
 
-- **Cleanup** — `CleanupEngine` (per-category logic), `CleanupCoordinator` (orchestration), `SafetyManager` (path protection), `DuplicateFinderEngine`, registry types
+- **Cleanup** — `CleanupEngine` (per-category logic), `CleanupCoordinator` (orchestration), `SafetyManager` (path protection), `DuplicateFinderEngine`, `SystemMaintenanceService` (Touch ID for sudo, Spotlight reindex), registry types
 - **Services** — `SystemInfoService`, `NetworkService`, `UpdateService`, `ProcessService`, `StartupServicesScanner`
 - **Storage** — `StorageInfoService` (disk usage)
 

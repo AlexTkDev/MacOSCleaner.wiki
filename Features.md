@@ -30,6 +30,15 @@ Scans LaunchAgents and LaunchDaemons from user and system directories. Categoriz
 
 On-device AI explanations for files, processes, and startup services. Uses `FoundationModels` (requires macOS 26.0+). Fully offline on Apple Silicon. Toggle in Settings. See [[Apple Intelligence]].
 
+## System Maintenance
+
+Maintenance utilities in Settings → General:
+
+- **Touch ID for sudo** — enables biometric authentication for `sudo` in Terminal via a PAM rule (`pam_tid.so`). Detects hardware support and current state; requires an admin password to apply
+- **Rebuild Spotlight Index** — erases and rebuilds the Spotlight store (`mdutil -E -i on /`), useful when search results are missing or stale
+
+Both operations request administrator authorization.
+
 ## Dashboard
 
 Shows disk usage activity rings, system info (model, OS, CPU, RAM), cleanup history, and statistics.

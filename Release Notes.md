@@ -1,3 +1,12 @@
+## 2.1.1
+
+System maintenance utilities, faster bulk cleanup, and uninstaller feedback.
+
+- **System Maintenance** — enable Touch ID for `sudo` (PAM) and rebuild the Spotlight index from Settings → General
+- **Batched trash operations** — bulk cleanup now prompts for admin authorization at most once per operation; privileged trash moves are batched into a single elevated command
+- **Uninstaller** — loading state and progress feedback during uninstallation
+- **Developer caching** — improved Ollama model paths and path exclusion logic
+
 ## 2.1.0
 
 Siri & Shortcuts automation, duplicate file finder, expanded path database, and redesigned settings.

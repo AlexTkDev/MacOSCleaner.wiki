@@ -45,6 +45,10 @@ Files are moved to Trash, so they can be restored from Trash. If "Empty Trash Du
 
 By default the "Keep Oldest" strategy keeps the file with the oldest modification date. You can switch to Keep Newest, select all, or override the selection per file. Only files with identical SHA-256 hashes are considered duplicates.
 
+## Can I use Touch ID for sudo?
+
+Yes. Settings → General → Touch ID for sudo enables biometric authentication for `sudo` in Terminal by configuring the system PAM rule (`pam_tid.so`). Requires admin authorization to apply and hardware support detection.
+
 ## Why can't I delete some startup services?
 
 System services (owned by macOS) are protected. Third-party services can be loaded or unloaded after confirmation.
