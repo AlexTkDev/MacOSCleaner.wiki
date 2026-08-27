@@ -18,7 +18,10 @@ Each feature is a self-contained module:
 - `Cleanup` — scan UI, cleanup execution, history
 - `DiskSpace` — folder analyzer
 - `Duplicates` — duplicate file detection
-- `Uninstaller` — app removal with deep scan
+- `Uninstaller` — app removal with deep scan, orphan detection with evidence scoring, post-uninstall leftovers sheet, helper-app collapsing
+- `Updates` — in-app update notification sheet, update prompt controller
+- `DiskAnalyzer` — folder scanning with breadcrumb navigation, Quick Look preview, search, orphan detection with evidence scoring, post-uninstall leftovers sheet, helper-app collapsing
+- `Updates` — in-app update notification sheet, update prompt controller
 - `Processes` — process list and control
 - `StartupServices` — launch agent management
 - `Settings` — modular settings UI

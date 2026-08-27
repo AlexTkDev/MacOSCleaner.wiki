@@ -1,3 +1,15 @@
+## 2.2.0
+
+Disk Analyzer navigation, orphan scoring, and in-app update notifications.
+
+- **Disk Space Analyzer** — breadcrumb navigation, Quick Look preview, search bar
+- **Orphan Scanner** — evidence-based scoring with confidence tiers (Very Likely / Likely / Possible / Unlikely); only Very Likely+ included in results
+- **Leftovers tab** — dedicated tab in Uninstaller for browsing and cleaning orphaned residuals
+- **Post-uninstall leftovers** — sheet shown after uninstall when residual files remain
+- **Project build artifacts** — new opt-in cleanup category with age-based filtering (30–365 days)
+- **In-app update notifications** — new update sheet with "Later" and "For This Version" options
+- **CommandRunner** refactored for improved reliability
+
 ## 2.1.1
 
 System maintenance utilities, faster bulk cleanup, and uninstaller feedback.

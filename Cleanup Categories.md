@@ -36,6 +36,7 @@ Cleanup categories group files of the same kind. Every category is scanned in pa
 | iMovie/Final Cut | Video library caches |
 | Sleep Image | Hibernation file |
 | Time Machine Snapshots | Local snapshots |
+| Project Build Artifacts | Build output older than N days (configurable) |
 
 ## Personal & Opt-In Categories
 

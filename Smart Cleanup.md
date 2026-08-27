@@ -44,6 +44,7 @@ Toggle these before scanning:
 - GarageBand / Logic Pro
 - iMovie / Final Cut Pro
 - Sleep Image (hibernation file)
+- Project Build Artifacts (opt-in, age-based: 30–365 days, default 60)
 
 ## Path Purposes
 

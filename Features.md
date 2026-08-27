@@ -8,11 +8,11 @@ Finds exact duplicate files using a staged pipeline: file size → 4 KB header h
 
 ## Disk Space Analyzer
 
-Browse any folder and see files sorted by size. Filter by category (Videos, Audio, Photos, Apps, Documents, Archives). Reveal in Finder or move to Trash. See [[Disk Space Analyzer]].
+Browse any folder and see files sorted by size. Navigate into subfolders with breadcrumbs, filter by category (Videos, Audio, Photos, Apps, Documents, Archives), or search by name. Preview files with Quick Look (Space). Reveal in Finder or move to Trash. See [[Disk Space Analyzer]].
 
 ## Application Uninstaller
 
-Finds installed apps and orphaned remnants, scanning for residual files using 30 evidence types. Supports drag-and-drop. Safe and Balanced scan modes. Results grouped by confidence. See [[Application Uninstaller]].
+Finds installed apps and orphaned remnants, scanning for residual files using 30 evidence types. Two tabs: Applications (installed apps) and Leftovers (orphaned residuals with evidence scoring and confidence tiers). After uninstall, a post-uninstall sheet shows any remaining files. Supports drag-and-drop. See [[Application Uninstaller]].
 
 ## Siri & Automation
 
@@ -52,11 +52,11 @@ The UI is fully translated into 10 languages: English, Deutsch, Español, Franç
 Modular sidebar with search:
 
 - **General** — theme, language, auto-scan, notifications, Full Disk Access
-- **Cleanup** — scan mode, Trash behavior
+- **Cleanup** — scan mode, Trash behavior, project build artifacts age threshold
 - **Automation** — Siri, Shortcuts/Automator, custom Siri commands, Apple Intelligence
 - **Processes** — refresh interval, sort option
 - **Advanced** — related app files, Debug Mode, System Vendors
-- **About** — version, links
+- **About** — version, links, donations
 
 ## Smart Updates
 

@@ -1,6 +1,6 @@
 The following items are planned for future releases, based on project documentation and development plans.
 
-## 2.2.0
+## 2.3.0
 
 - **Treemap Visualization** — replace the dashboard rings chart with a native macOS treemap
 - **Maintenance Scripts** — on-demand system maintenance (`periodic`, DNS cache, Spotlight reindex)

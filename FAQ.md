@@ -45,6 +45,14 @@ Files are moved to Trash, so they can be restored from Trash. If "Empty Trash Du
 
 By default the "Keep Oldest" strategy keeps the file with the oldest modification date. You can switch to Keep Newest, select all, or override the selection per file. Only files with identical SHA-256 hashes are considered duplicates.
 
+## What are orphaned residuals?
+
+When an app is deleted, it often leaves behind preferences, caches, and support files. The orphan scanner finds these remnants, scores them by evidence (bundle ID, plist, containers, file patterns), and assigns a confidence tier. Only items scoring "Very Likely" are shown in results.
+
+## What are project build artifacts?
+
+Build output directories (e.g., Xcode DerivedData project folders, Swift Package Manager `.build`, CocoaPods `Pods/`) that accumulate over time. The cleanup category is opt-in and age-based: artifacts older than a configurable threshold (default 60 days) are eligible for removal. Configure the age in Settings → Cleanup.
+
 ## Can I use Touch ID for sudo?
 
 Yes. Settings → General → Touch ID for sudo enables biometric authentication for `sudo` in Terminal by configuring the system PAM rule (`pam_tid.so`). Requires admin authorization to apply and hardware support detection.
