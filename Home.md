@@ -1,4 +1,4 @@
-MacOSCleaner is a native macOS utility for reclaiming disk space, uninstalling applications, and managing system resources.
+MacOSCleaner v2.2.0 is a native macOS utility for reclaiming disk space, uninstalling applications, and managing system resources.
 
 Built with SwiftUI for Apple Silicon. No telemetry. No background daemons. Localized into 10 languages.
 

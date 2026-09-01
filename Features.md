@@ -1,3 +1,5 @@
+Features in MacOSCleaner v2.2.0.
+
 ## Smart Cleanup
 
 Scans 56 categories in parallel using a database of 1,770 path definitions covering 251 apps and 66 CLI toolchains. Each category shows reclaimable space, a risk level, and individual file details. See [[Smart Cleanup]].
