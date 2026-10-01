@@ -8,7 +8,7 @@ Everything is reviewed manually. Files are moved to Trash first (recoverable), c
 
 ## Does it need Full Disk Access?
 
-Yes. Full Disk Access is required to scan system cache directories. The app requests it on first launch. Without it, scanning is limited to user-accessible paths.
+Yes. Full Disk Access is required to scan system cache directories. The app requests it on first launch. Without it, scanning is limited to user-accessible paths, and guidance is shown if access is later revoked.
 
 ## Does it collect data?
 
@@ -55,7 +55,7 @@ Build output directories (e.g., Xcode DerivedData project folders, Swift Package
 
 ## Can I use Touch ID for sudo?
 
-Yes. Settings → General → Touch ID for sudo enables biometric authentication for `sudo` in Terminal by configuring the system PAM rule (`pam_tid.so`). Requires admin authorization to apply and hardware support detection.
+The Settings → General panel detects whether Touch ID for `sudo` is available and enabled, and provides the command to set it up. You run it in Terminal yourself — macOS 26 SIP blocks apps from writing `/private/etc/pam.d/sudo_local` directly, even as root.
 
 ## Why can't I delete some startup services?
 
@@ -71,7 +71,7 @@ Model weights downloaded by tools like Ollama or LM Studio are your personal dat
 
 ## Where does the app get its data about apps?
 
-From a bundled registry database (1,770 path definitions for 251 apps and 66 toolchains) plus live filesystem evidence. See [[Architecture]].
+From a bundled catalog (2,343 path definitions for 304 apps and 92 toolchains) plus live filesystem evidence. See [[Architecture]].
 
 ## Is the uninstaller complete for every app?
 
@@ -79,7 +79,11 @@ No. Some apps have known difficult-to-remove components. The uninstaller shows a
 
 ## Can I translate the app?
 
-The UI is localized into 10 languages: English, Deutsch, Español, Français, Italiano, 日本語, Português (Brasil), Русский, Українська, 简体中文. Pull requests adding or fixing translations are welcome. See [[Contributing]].
+The UI is localized into 14 languages: English, Русский, Українська, Deutsch, Français, Español, Italiano, 日本語, 简体中文, 繁體中文, 한국어, Polski, Português (Brasil), العربية. Pull requests adding or fixing translations are welcome. See [[Contributing]].
+
+## Where do I see what was cleaned?
+
+Every cleanup is recorded. Recent operations are shown on the Dashboard; press `⌘Y` to open the full cleanup history with search and sorting.
 
 ## How do I report a bug or suggest a feature?
 

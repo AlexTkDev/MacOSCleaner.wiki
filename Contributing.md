@@ -23,7 +23,7 @@ Check the [issues page](https://github.com/AlexTkDev/MacOSCleaner/issues) and th
 
 ## Testing
 
-There is no automated test suite; verify behavior manually:
+The repository includes a unit test target (`MacOSCleanerTests`). Run it with `⌘U` in Xcode. Covered areas include cleanup options and trash behavior, safety path validation, process safety policy, uninstaller scanning, and localization completeness. Also verify manually:
 
 - Run a cleanup scan and confirm results are grouped and risk-rated correctly
 - Uninstall a test app and confirm residual detection
@@ -31,7 +31,7 @@ There is no automated test suite; verify behavior manually:
 
 ## Localization
 
-Translations live in `Resources/` (`.xcstrings`). Add or fix strings in your language; a PR with a completed locale is always welcome.
+Translations live in `Resources/` (`.lproj` / `Localizable.strings`). A localization completeness test guards against missing keys. Add or fix strings in your language; a PR with a completed locale is always welcome.
 
 ## License & CLA
 

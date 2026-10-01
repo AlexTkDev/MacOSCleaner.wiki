@@ -1,53 +1,53 @@
-Features in MacOSCleaner v2.2.0.
+Features in MacOSCleaner v2.3.0.
 
 ## Smart Cleanup
 
-Scans 56 categories in parallel using a database of 1,770 path definitions covering 251 apps and 66 CLI toolchains. Each category shows reclaimable space, a risk level, and individual file details. See [[Smart Cleanup]].
+Scans 55+ categories in parallel using a database of 2,343 path definitions covering 304 apps and 92 CLI toolchains. Base cleanup covers system caches, app logs, and browser caches; extended options and review-only categories are opt-in. Includes a cleanup history window (⌘Y). See [[Smart Cleanup]].
 
 ## Duplicate File Finder
 
-Finds exact duplicate files using a staged pipeline: file size → 4 KB header hash → full SHA-256. Smart selection keeps the most appropriate copy by default. See [[Duplicate File Finder]].
+Master-detail split interface (`HSplitView`) with side-by-side group and file inspection. Staged detection pipeline: file size → 4 KB header hash → full SHA-256. Quick Look previews (Space), high-resolution photo previews, and smart selection actions. See [[Duplicate File Finder]].
 
 ## Disk Space Analyzer
 
-Browse any folder and see files sorted by size. Navigate into subfolders with breadcrumbs, filter by category (Videos, Audio, Photos, Apps, Documents, Archives), or search by name. Preview files with Quick Look (Space). Reveal in Finder or move to Trash. See [[Disk Space Analyzer]].
+Folder drill-down with breadcrumb navigation, honest APFS allocated block sizing, recursive category filters (Videos, Audio, Photos, Documents, Archives), and search. Preview files with Quick Look (Space). Dataless iCloud items are skipped for safety. See [[Disk Space Analyzer]].
 
 ## Application Uninstaller
 
-Finds installed apps and orphaned remnants, scanning for residual files using 30 evidence types. Two tabs: Applications (installed apps) and Leftovers (orphaned residuals with evidence scoring and confidence tiers). After uninstall, a post-uninstall sheet shows any remaining files. Supports drag-and-drop. See [[Application Uninstaller]].
+Forensic residual detection across 30 evidence types (Bundle ID, Team ID, Spotlight metadata, Launch Services) and 2,343 cataloged remnant paths. 3-stage pipeline: soft quit → `launchd` helper bootout → file trashing. Two tabs: Applications and Leftovers (orphaned residuals with evidence scoring). Intel-only app badges. Post-uninstall leftovers sheet. See [[Application Uninstaller]].
 
 ## Siri & Automation
 
-Native App Intents expose cleanup commands to Siri, Shortcuts, and Automator: clean developer caches, clean a specific category, get storage status, or run scheduled cleanup. See [[Siri & Automation]].
+Five App Intents for Siri, Shortcuts, and Automator: clean developer caches, clean a category, get storage status, run scheduled cleanup, and empty Trash. Sensitive intents require authentication. See [[Siri & Automation]].
 
 ## Process Manager
 
-Displays running processes with CPU, memory, and thread info. Flat or Grouped view. Split button terminates or force-kills processes. Whitelist and Blacklist prevent accidental termination. See [[Process Manager]].
+Live CPU and memory monitoring with termination safeguards for critical system processes (`kernel_task`, `launchd`). Flat or Grouped view. Whitelist and Blacklist prevent accidental termination. See [[Process Manager]].
 
 ## Startup Services
 
-Scans LaunchAgents and LaunchDaemons from user and system directories. Categorizes into User, Third-party, and System services. Load/unload with permission prompts. See [[Startup Services]].
+Scans LaunchAgents and LaunchDaemons from user and system directories. Categorizes into User, Third-party, and System services. Load/unload, Show in Finder, and service removal (`launchd` bootout + trash) with confirmation. See [[Startup Services]].
 
 ## Apple Intelligence
 
-On-device AI explanations for files, processes, and startup services. Uses `FoundationModels` (requires macOS 26.0+). Fully offline on Apple Silicon. Toggle in Settings. See [[Apple Intelligence]].
+On-device AI classification with structured verdicts (safe / caution / danger) and streaming explanations for files, processes, and startup services. Uses `FoundationModels` (requires macOS 26.0+). Fully offline on Apple Silicon. Toggle in Settings. See [[Apple Intelligence]].
 
 ## System Maintenance
 
 Maintenance utilities in Settings → General:
 
-- **Touch ID for sudo** — enables biometric authentication for `sudo` in Terminal via a PAM rule (`pam_tid.so`). Detects hardware support and current state; requires an admin password to apply
+- **Touch ID for sudo** — detects hardware support and current state; provides the command to enable it in Terminal (macOS 26 SIP blocks in-app modification of `/private/etc/pam.d/sudo_local`)
 - **Rebuild Spotlight Index** — erases and rebuilds the Spotlight store (`mdutil -E -i on /`), useful when search results are missing or stale
 
-Both operations request administrator authorization.
+Spotlight reindex requests administrator authorization.
 
 ## Dashboard
 
-Shows disk usage activity rings, system info (model, OS, CPU, RAM), cleanup history, and statistics.
+Shows disk usage activity rings, system info (model, OS, CPU, RAM), cleanup history, and statistics. Recent operations summary with a dedicated History window (⌘Y).
 
 ## Localization
 
-The UI is fully translated into 10 languages: English, Deutsch, Español, Français, Italiano, 日本語, Português (Brasil), Русский, Українська, 简体中文. Dates and byte counts format per language.
+The UI is fully translated into 14 languages: English, Русский, Українська, Deutsch, Français, Español, Italiano, 日本語, 简体中文, 繁體中文, 한국어, Polski, Português (Brasil), العربية (with native RTL layout). Dates and byte counts format per language.
 
 ## Settings
 
@@ -55,11 +55,15 @@ Modular sidebar with search:
 
 - **General** — theme, language, auto-scan, notifications, Full Disk Access
 - **Cleanup** — scan mode, Trash behavior, project build artifacts age threshold
-- **Automation** — Siri, Shortcuts/Automator, custom Siri commands, Apple Intelligence
+- **Automation** — Siri, Shortcuts/Automator, custom Siri commands, Apple Intelligence with model readiness status
 - **Processes** — refresh interval, sort option
 - **Advanced** — related app files, Debug Mode, System Vendors
 - **About** — version, links, donations
 
+## Keyboard Shortcuts
+
+`⌘1`–`⌘8` switch sections, `⌘Y` opens cleanup history, `⌘,` opens Settings, `⌘C` copies, `⌘F` searches, `⌘R` rescans, `⌘⌫` deletes.
+
 ## Smart Updates
 
-Automatic background check for new versions via GitHub Releases at startup. Can be checked manually from the app menu.
+Automatic background check for new versions via GitHub Releases at startup, with an in-app update sheet (Later / remind for this version). Can be checked manually from the app menu.

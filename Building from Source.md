@@ -19,14 +19,21 @@ Run the `MacOSCleaner` scheme. The app requires Full Disk Access to scan system 
 
 The Xcode project is generated from `project.yml` (XcodeGen). Do not edit the `.xcodeproj` directly — edit `project.yml` and regenerate.
 
-## Build Script
+## Catalog Validation
 
-A pre-build script (`scripts/generate_cleanup_paths.swift`) packs the private catalog:
+A pre-build script (`scripts/generate_cleanup_paths.swift`) validates and packs the private catalog. Maintainer builds require all three source files together in `MacOSCleaner/Resources/`:
 
-- With `engine_paths.json` and `ui_metadata.json` present, they are packed and verified against the committed binary asset
-- Without them, the committed fallback catalog is used
+- `engine_paths.json`
+- `ui_metadata.json`
+- `catalog_policy.json`
+
+The script packs them into a binary catalog asset and verifies the asset matches the sources (`--write`, then `--check`). Public builds without these files fall back to the compiled catalog embedded in the app.
 
 Regenerate the project after changing `project.yml`; the build script runs automatically as part of the scheme.
+
+## Tests
+
+The repository includes a unit test target (`MacOSCleanerTests`) covering cleanup, safety, process policy, trash, localization completeness, and more. Run tests with `⌘U` in Xcode.
 
 ## Code Signing
 

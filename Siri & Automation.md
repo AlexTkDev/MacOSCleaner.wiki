@@ -12,7 +12,7 @@ Removes Xcode, package manager, and Docker caches.
 "Clean developer caches in [MacOSCleaner]"
 ```
 
-Optional parameter to target a subset: Xcode, Package Managers, Docker, or everything.
+Parameters: target component (Xcode, Package Managers, Docker, All), Confirm Deletion, Dry Run Mode.
 
 ### Clean Category
 
@@ -22,7 +22,7 @@ Cleans a specific category:
 "Clean files in [MacOSCleaner]"
 ```
 
-Supported categories: App Caches, System Caches, User Logs, Xcode, Browser Caches, Orphaned Remnants, Time Machine Snapshots, Large Files.
+Supported categories: App Caches, System Caches, User Logs, Xcode, Browser Caches, Orphaned Remnants, Time Machine Snapshots, Large Files. Parameters: Confirm Deletion, Dry Run Mode.
 
 ### Get Storage Status
 
@@ -45,14 +45,28 @@ A restricted cleanup for unattended use:
 - Never runs orphan detection or any heuristic uninstall logic unattended
 - Trash is not emptied
 
+### Empty Trash
+
+Empties the macOS Trash:
+
+```text
+"Empty Trash in [MacOSCleaner]"
+```
+
+Parameters: Confirm Deletion, Dry Run Mode. Permanent deletion only affects explicitly selected items.
+
+## Authentication
+
+All mutating intents (`CleanDeveloperCachesIntent`, `CleanCategoryIntent`, `RunScheduledCleanupIntent`, `EmptyTrashIntent`) declare `.requiresAuthentication` — the system asks for your password or biometrics before running them.
+
 ## Settings
 
 In Settings → Automation:
 
-- **Siri / Shortcuts / Automator** — enable all commands with one toggle
+- **Siri / Shortcuts / Automator** — enable all commands with one toggle; a button opens the Shortcuts app
 - Per-command toggles to enable or disable individual commands
 - **Custom Siri Commands** — add your own phrases; define the command, arguments, and whether it needs confirmation
-- **Apple Intelligence** — toggle AI explanations (see [[Apple Intelligence]])
+- **Apple Intelligence** — toggle AI explanations with a model readiness status and refresh control (see [[Apple Intelligence]])
 
 ## Behavior
 

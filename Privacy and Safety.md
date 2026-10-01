@@ -5,7 +5,7 @@ The app performs no network activity except:
 - Checking for updates against the GitHub Releases API (at startup, with a manual menu item)
 - Optional link checks in the about window
 
-No usage statistics, crash reports, or personal data are ever collected or transmitted.
+No usage statistics, crash reports, or personal data are ever collected or transmitted. Scanning runs entirely locally.
 
 ## Local Processing
 
@@ -13,32 +13,39 @@ All scanning, hashing, and analysis happens locally:
 
 - Cleanup scans read local filesystem metadata only
 - Duplicate detection hashes files with CryptoKit on-device
-- Apple Intelligence explanations use the on-device `FoundationModels` API — no data leaves the machine
+- Apple Intelligence verdicts use the on-device `FoundationModels` API — no cloud relay (no Private Cloud Compute, no third-party APIs)
 
 ## Deletion Safety
 
-- Files are moved to Trash (recoverable), never permanently deleted, unless "Empty Trash During Cleanup" is enabled
-- `SafetyManager` blocks deletion of critical paths: `/System`, `/usr`, `/bin`, `/sbin`, `/etc`, `/var`, `/Applications` (core apps), `~/.ssh`, `~/.gnupg`, `~/Library/Keychains`, the running app bundle, and more
+- Files are moved to Trash (recoverable), never permanently deleted; optional immediate emptying requires explicit confirmation
+- "Bypass Trash on Uninstall" is a separate opt-in setting with an explicit irreversible-deletion warning
+- Wholesale Trash deletion is disabled — permanent deletion applies only to items explicitly selected in the current session
+- `~/.Trash` itself is never deleted
+- `SafetyManager` enforces strict allowed roots and blocks critical paths: `/System`, `/usr`, `/bin`, `/sbin`, `/etc`, `/var`, `~/.ssh`, `~/Documents`, `~/Desktop`, IDE settings (`.vscode`, `.idea`, `.zed`), Finder sidebar favorites, the running app bundle, and more
 - Symlinks are resolved and validated immediately before deletion
 - Script and configuration files are never executed
+
+## Scanning Is Non-Destructive
+
+Scanning never terminates running applications or modifies files. When cleanup must close apps, they are asked to quit gracefully with a 3-second deadline before any force-termination is considered.
 
 ## Consent
 
 Nothing is deleted without explicit user action:
 
-- Risky categories are pre-unselected; personal-content categories (orphaned remnants, old backups, AI model stores, installer packages, Messages attachments) require explicit opt-in
+- Risky categories are pre-unselected; personal-content categories (orphaned remnants, old backups, AI model stores, installer packages, large files, project build artifacts) never run as a whole — only explicitly selected items are moved to Trash
 - Uninstall requires confirmation of the file list
-- Process termination and service load/unload require confirmation
+- Process termination, service load/unload, and service deletion require confirmation
 - Admin password is requested when elevated paths are involved
 
 ## Permission Model
 
 The app asks for the minimum permissions it needs:
 
-- **Full Disk Access** — required to scan system cache directories
+- **Full Disk Access** — required to scan system cache directories. Guidance is shown if access is later revoked, and can be dismissed permanently
 - No network permissions are requested
 - No background daemons or launch agents are installed
 
 ## Data on Disk
 
-The app stores only settings (UserDefaults) and scan history. No user file content is stored or copied.
+The app stores only settings (UserDefaults), scan history, and cleanup records. No user file content is stored or copied.

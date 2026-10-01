@@ -1,3 +1,20 @@
+## 2.3.0
+
+Forensic uninstaller pipeline, cleanup history, service deletion, and expanded catalog.
+
+- **Forensic Uninstaller** — 30 evidence types across 2,343 cataloged remnant paths; 3-stage pipeline (soft quit → `launchd` bootout → trashing); word-boundary matching; Intel-only app badges
+- **Cleanup History** — every cleanup recorded; Dashboard card plus History window (⌘Y) with search and sorting
+- **Startup service deletion** — remove third-party LaunchAgents/LaunchDaemons (`launchd` bootout + trash) with confirmation; Show in Finder
+- **Expanded catalog** — 2,343 path definitions for 304 apps and 92 toolchains; `catalog_policy.json` build-time validation
+- **Base cleanup** — quick base cleanup section (system cache, app logs, browser cache) with additional options and extended scan
+- **AI verdicts** — structured on-device classification (safe / caution / danger) with streaming explanations
+- **Empty Trash intent** — new App Intent; all mutating intents require system authentication
+- **Duplicates redesign** — master-detail split view with Quick Look previews
+- **Process safeguards** — `kernel_task`/`launchd` termination blocklist; 3-second graceful app quit during cleanup
+- **Maintenance updates** — Touch ID for sudo setup provided as a copyable command (macOS 26 SIP), Spotlight reindex retained
+- **Safety hardening** — strict allowed roots, `~/.Trash` protection, permanent delete limited to explicitly selected items
+- **Localization** — now 14 languages (added Arabic with RTL, Korean, Polish, Traditional Chinese)
+
 ## 2.2.0
 
 Disk Analyzer navigation, orphan scoring, and in-app update notifications.

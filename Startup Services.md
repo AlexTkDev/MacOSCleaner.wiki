@@ -23,8 +23,10 @@ For each plist it reads the label, program path, arguments, and run conditions. 
 - **Load** — start the service now
 - **Unload** — stop the service now
 - **Enable/Disable** — load at login persistently
+- **Show in Finder** — reveal the plist file
+- **Delete** — remove a third-party service: `launchd` bootout, then the plist is moved to Trash (confirmation required; system services cannot be deleted)
 
-Load and unload operations require confirmation and show permission prompts where needed.
+Load, unload, and delete operations require confirmation and show permission prompts where needed.
 
 ## Diagnostics
 

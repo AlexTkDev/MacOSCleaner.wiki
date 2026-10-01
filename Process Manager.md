@@ -19,10 +19,15 @@ Select a process and use the **Terminate** button to send a termination request,
 
 ## Protection
 
+- **Critical system processes** — `kernel_task`, `launchd`, and other protected processes cannot be terminated
 - **Whitelist** — processes that must never be terminated
 - **Blacklist** — processes marked for quick termination, with an optional auto-kill flag
 
 Protected processes show a shield icon and cannot be terminated.
+
+## Performance
+
+The list uses chunked lazy loading (`LazyVStack`) and memoized filtering to keep scrolling smooth with hundreds of processes.
 
 ## System Processes
 

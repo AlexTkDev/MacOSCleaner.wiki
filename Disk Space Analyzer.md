@@ -3,8 +3,8 @@ The Disk Space Analyzer shows where disk space is used inside a selected folder.
 ## Usage
 
 1. Select a folder (Home, Downloads, Documents, Desktop, or any custom folder)
-2. The analyzer walks the folder and sorts files by size
-3. Filter by file category, toggle system-hidden files, or use the search bar
+2. The analyzer walks the folder (hidden files are skipped) and sorts files by size
+3. Filter by file category or use the search bar
 4. Navigate into subfolders with breadcrumb navigation
 5. Preview files in-place with Quick Look (select a file, press Space)
 6. Reveal files in Finder or move them to Trash
@@ -23,15 +23,11 @@ Select a file and press Space to preview it with the system Quick Look panel —
 
 ## File Categories
 
-- Videos
-- Audio
-- Photos
-- Apps
-- Documents
-- Archives
-- Code
-- Fonts
-- Unknown
+Recursive category filters: Videos, Audio, Photos, Apps, Documents, Archives (or All).
+
+## Sizing
+
+Sizes use APFS allocated blocks (`totalFileAllocatedSizeKey`) so reported usage matches what the disk actually holds. Dataless iCloud items (not yet downloaded) are skipped to avoid misleading counts.
 
 ## Trash Action
 

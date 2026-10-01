@@ -1,5 +1,9 @@
 The Duplicate File Finder finds exact duplicate files within a chosen folder.
 
+## Interface
+
+A master-detail split view (`HSplitView`) shows duplicate groups on one side and the files inside a selected group on the other. Select a file and press Space for a Quick Look preview; photo and high-resolution image previews are supported. Long paths are displayed with middle truncation to stay readable.
+
 ## Why Use It
 
 Duplicate files waste disk space silently. The finder locates them with certainty — only files that hash identically are reported as duplicates.
@@ -21,20 +25,20 @@ System directories, the Library folder, VCS folders (`.git`, `.svn`), build arti
 
 ## Smart Selection
 
-After a scan, one strategy is applied to each group:
+After a scan, one strategy can be applied via Smart Select:
 
-| Strategy | Keeps |
+| Strategy | Result |
 |---|---|
-| Keep Oldest (default) | The oldest file by modification date |
-| Keep Newest | The newest file by modification date |
-| Select All | Every copy |
-| Deselect All | Nothing |
+| Keep Oldest Copies (default) | Keeps the oldest file by modification date |
+| Keep Newest Copies | Keeps the newest file by modification date |
+| Select All | Marks every copy for removal |
+| Deselect All | Clears the selection |
 
 You can always override the selection per file before deleting.
 
 ## Deleting
 
-Selected files are moved to Trash via `trashItem(at:)` — recoverable by default. Only files inside the scanned folder and outside protected system paths are processed.
+Selected files are moved to Trash via `trashItem(at:)` — recoverable by default. Only files inside the scanned folder and outside protected system paths are processed. The trash action requires confirmation.
 
 ## Search
 

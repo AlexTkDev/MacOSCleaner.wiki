@@ -2,7 +2,17 @@ The Application Uninstaller removes applications along with their related files:
 
 ## How It Works
 
-The uninstaller matches an app against the built-in app registry (251 apps + 66 toolchains) and scans the filesystem for residual files using 30 evidence types, including the application's own metadata and well-known path patterns.
+The uninstaller matches an app against the built-in app catalog (2,343 cataloged remnant paths) and scans the filesystem for residual files using 30 evidence types, including Bundle ID, Team ID, Spotlight metadata, and Launch Services records. Candidate matching uses word-boundary rules to prevent false positives.
+
+## Uninstallation Pipeline
+
+Removal runs in three stages:
+
+1. **Soft quit** — running instances are asked to quit gracefully (3-second deadline), then force-terminated if still running
+2. **`launchd` bootout** — bundled helper services are unloaded from `launchd`
+3. **File trashing** — app bundle and related files are moved to Trash; administrator password is requested if elevated paths are involved
+
+Apps that contain only Intel binaries are marked with an **Intel-only** badge.
 
 ## Tabs
 
@@ -20,12 +30,12 @@ The orphan scanner finds remnants of apps that are no longer installed. Each orp
 
 | Tier | Meaning |
 |---|---|
-| Very Likely | Strong evidence; safe to remove |
-| Likely | Good evidence; review recommended |
-| Possible | Weak evidence; manual review recommended |
-| Unlikely | Minimal evidence; skip by default |
+| Guaranteed | Direct evidence; safe to remove |
+| Very Likely | Strong evidence; included in results (minimum threshold) |
+| Possible | Weak evidence; not included in standalone results |
+| Ignore | Not a candidate |
 
-Only items scoring **Very Likely** or above are included in the scan results.
+Only items scoring **Very Likely** or above are included in the scan results. Cleanup falls back to privilege escalation when system-owned leftovers require it.
 
 ## Post-Uninstall Leftovers
 
@@ -50,28 +60,28 @@ The rating is stored in the app metadata and is shown alongside the uninstall bu
 
 ## Confidence Tiers
 
-Related files are grouped into tiers based on match strength:
+Related files are grouped into four tiers:
 
-- **Excellent** — direct matches from the registry
-- **Good** — filename-based matches
-- **Unknown** — location-based matches (user confirms)
+- **Guaranteed** — direct matches from the catalog (Bundle ID, receipts)
+- **Very Likely** — strong filename or metadata matches
+- **Possible** — location-based matches (user confirms)
+- **Ignore** — excluded from selection
 
 ## Scan Modes
 
 | Mode | Behavior |
 |---|---|
-| Safe | Uses cached results when available; faster |
-| Balanced | Always re-scans for current state |
+| Safe | High-confidence matches only (Bundle ID, app name, package receipts); no Spotlight. Minimal risk of removing shared files |
+| Balanced (default) | Full scan including Spotlight (`mdfind`), extended paths, and all possible matches. Finds residuals in non-standard locations |
 
 ## Drag & Drop
 
-Drag an `.app` bundle (even one not in the registry) onto the drop zone. The uninstaller analyzes it and resolves all related paths.
+Drag an `.app` bundle (even one not in the catalog) onto the drop zone. The uninstaller analyzes it and resolves all related paths.
 
 ## Uninstall Steps
 
 1. Confirmation dialog shows what will be removed
-2. Apps are closed before uninstallation
-3. Registry files are removed by category, with per-file error reporting
-4. The user is prompted for the administrator password if elevated paths are involved
-5. If leftovers remain after uninstall, the post-uninstall leftovers sheet appears
-6. Remaining items are reported in the summary if any were skipped
+2. The three-stage pipeline runs (soft quit → `launchd` bootout → trashing)
+3. Files are removed by category, with per-file error reporting
+4. If leftovers remain after uninstall, the post-uninstall leftovers sheet appears
+5. Remaining items are reported in the summary if any were skipped
