@@ -43,7 +43,10 @@ Nothing is deleted automatically. Risky and personal-content categories (orphane
 Toggle these before scanning:
 
 - `.DS_Store` files
+- Time Machine Snapshots (thinning)
 - Font Cache (guarded: requires confirmation, system restart to take effect)
+- GarageBand / Logic Pro
+- iMovie / Final Cut Pro
 
 ## Review-Only Categories
 
