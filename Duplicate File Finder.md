@@ -38,7 +38,7 @@ You can always override the selection per file before deleting.
 
 ## Deleting
 
-Selected files are moved to Trash via `trashItem(at:)` — recoverable by default. Only files inside the scanned folder and outside protected system paths are processed. The trash action requires confirmation.
+Selected files are moved to Trash (recoverable) only for Review‑Only items; normal duplicates are permanently deleted. Only files inside the scanned folder and outside protected system paths are processed. The trash action requires confirmation.
 
 ## Search
 

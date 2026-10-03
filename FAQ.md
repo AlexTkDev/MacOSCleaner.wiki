@@ -4,7 +4,7 @@ Scans the system for caches, logs, and other removable content, lets you review 
 
 ## Is it safe?
 
-Everything is reviewed manually. Files are moved to Trash first (recoverable), critical system paths are blocked, and risky categories are pre-unselected. See [[Privacy and Safety]].
+Everything is reviewed manually. Only Review‑Only items are moved to Trash first (recoverable); normal cleanup deletes items permanently. Critical system paths are blocked, and risky categories are pre-unselected. See [[Privacy and Safety]].
 
 ## Does it need Full Disk Access?
 
@@ -32,7 +32,7 @@ Yes. See [[Siri & Automation]] for commands, and enable or disable each command 
 
 ## Can I undo a cleanup?
 
-Files are moved to Trash, so they can be restored from Trash. If "Empty Trash During Cleanup" or "Empty Trash Immediately" is enabled, files are permanently deleted and cannot be restored.
+Only items in Review‑Only categories can be restored from Trash. Normal cleanup permanently deletes items; undo is not possible for them. If "Empty Trash During Cleanup" or "Empty Trash Immediately" is enabled, files are permanently deleted and cannot be restored.
 
 ## What's the difference between Safe, Moderate, Dangerous, and Protected categories?
 

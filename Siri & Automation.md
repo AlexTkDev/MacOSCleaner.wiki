@@ -44,6 +44,7 @@ A restricted cleanup for unattended use:
 - Has a `dryRun` parameter to preview what would be cleaned
 - Never runs orphan detection or any heuristic uninstall logic unattended
 - Trash is not emptied
+- No confirmation dialog is shown; the intent runs silently with the configured safe categories
 
 ### Empty Trash
 
@@ -53,7 +54,7 @@ Empties the macOS Trash:
 "Empty Trash in [MacOSCleaner]"
 ```
 
-Parameters: Confirm Deletion, Dry Run Mode. Permanent deletion only affects explicitly selected items.
+Parameters: Confirm Deletion, Dry Run Mode. Permanently empties the entire macOS Trash.
 
 ## Authentication
 

@@ -31,4 +31,4 @@ Sizes use APFS allocated blocks (`totalFileAllocatedSizeKey`) so reported usage 
 
 ## Trash Action
 
-Files are moved to Trash (recoverable). Deletion is blocked for system directories and for files protected by the system privacy layer.
+Files are moved to Trash (recoverable) only for Review‑Only categories; normal deletions are permanent. Deletion is blocked for system directories and for files protected by the system privacy layer.

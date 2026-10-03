@@ -17,7 +17,7 @@ All scanning, hashing, and analysis happens locally:
 
 ## Deletion Safety
 
-- Files are moved to Trash (recoverable), never permanently deleted; optional immediate emptying requires explicit confirmation
+- Files are moved to Trash (recoverable) for Review‑Only categories only; normal cleanup deletes items permanently. Optional immediate emptying requires explicit confirmation
 - "Bypass Trash on Uninstall" is a separate opt-in setting with an explicit irreversible-deletion warning
 - Wholesale Trash deletion is disabled — permanent deletion applies only to items explicitly selected in the current session
 - `~/.Trash` itself is never deleted

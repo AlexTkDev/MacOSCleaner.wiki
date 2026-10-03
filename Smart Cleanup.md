@@ -22,7 +22,7 @@ The Cleanup page has two sections:
 1. **Idle** — choose additional options and optional categories to include
 2. **Scanning** — categories are scanned simultaneously. Progress shows step count and current task
 3. **Preview** — results grouped by category. Each item shows size, risk level, and modification date
-4. **Execute** — selected items are moved to Trash (recoverable); Trash is emptied at the end of the operation when enabled
+4. **Execute** — items in normal categories are permanently deleted; items in Review‑Only categories are moved to Trash (recoverable). Trash is emptied at the end of the operation when enabled
 5. **Complete** — summary of freed space, cleaned items, skipped paths, and a partial-cleanup reason when some items could not be removed
 
 ## Risk Levels
@@ -43,14 +43,6 @@ Nothing is deleted automatically. Risky and personal-content categories (orphane
 Toggle these before scanning:
 
 - `.DS_Store` files
-- Maven repository (`~/.m2/repository`)
-- Go module cache (`GOMODCACHE`)
-- Flutter/Dart `.dart_tool` in projects
-- iCloud Documents
-- Voice Memos
-- GarageBand / Logic Pro
-- iMovie / Final Cut Pro
-- Sleep Image (hibernation file)
 - Font Cache (guarded: requires confirmation, system restart to take effect)
 
 ## Review-Only Categories
@@ -60,6 +52,8 @@ These are deselected by default and need explicit opt-in: iOS backups, Docker da
 ## Cleanup History
 
 Every cleanup is recorded (date, freed bytes, trigger, category). Recent operations appear on the Dashboard; the full History window opens with `⌘Y` and supports search and sorting.
+
+Maven, Go module, and .dart_tool caches are always scanned and cannot be disabled.
 
 ## Path Purposes
 
