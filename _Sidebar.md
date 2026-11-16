@@ -16,6 +16,7 @@
 
 - [[Process Manager]]
 - [[Startup Services]]
+- [[Privacy Inspector]]
 - [[Siri & Automation]]
 - [[Apple Intelligence]]
 

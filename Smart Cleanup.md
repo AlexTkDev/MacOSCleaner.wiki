@@ -4,9 +4,9 @@ Smart Cleanup scans the system for cache files, temporary data, logs, and other 
 
 Cleanup paths come from a two-level database (`engine_paths.json` + `ui_metadata.json`, validated against `catalog_policy.json`) compiled into the app at build time:
 
-- 2,343 path definitions
-- 304 applications
-- 92 CLI toolchains
+- 2,427 path definitions
+- 305 applications
+- 105 CLI toolchains
 
 Paths use tokenized templates (`<CACHES>`, `<APP_SUPPORT>`, `<CONTAINERS>`, etc.) resolved at runtime.
 
@@ -22,8 +22,8 @@ The Cleanup page has two sections:
 1. **Idle** — choose additional options and optional categories to include
 2. **Scanning** — categories are scanned simultaneously. Progress shows step count and current task
 3. **Preview** — results grouped by category. Each item shows size, risk level, and modification date
-4. **Execute** — items in normal categories are permanently deleted; items in Review‑Only categories are moved to Trash (recoverable). Trash is emptied at the end of the operation when enabled
-5. **Complete** — summary of freed space, cleaned items, skipped paths, and a partial-cleanup reason when some items could not be removed
+4. **Execute** — selected items are moved to macOS Trash (`trashItem(at:)`) by default for recoverable deletion; permanent removal (`removeItem(at:)`) is strictly opt-in (via Settings → Cleanup). Trash is emptied at the end of the operation only when enabled
+5. **Complete** — summary of freed space (including APFS reclaimable space delta), cleaned items, skipped paths, and a partial-cleanup reason when some items could not be removed
 
 ## Risk Levels
 
@@ -50,7 +50,7 @@ Toggle these before scanning:
 
 ## Review-Only Categories
 
-These are deselected by default and need explicit opt-in: iOS backups, Docker data, iOS Simulators, orphaned remnants, old backups, AI/LLM model stores, installer packages.
+These are deselected by default and need explicit opt-in: iOS backups, Docker data, iOS Simulators, orphaned remnants, old backups, AI/LLM model stores (Claude Code, Ollama, MLX, Hugging Face, WhisperKit), installer packages (`.dmg`, `.pkg`, `.iso`, plus `.zip` central-directory inspection without mounting), and aged project-local build artifacts (verified by sibling project markers).
 
 ## Cleanup History
 

@@ -1,3 +1,17 @@
+## 3.0.0
+
+Privacy Inspector, 48pt Liquid Glass navigation rail, Trash-by-default deletion, and Startup Services signature checks.
+
+- **Privacy Inspector** — new section with three tabs: TCC Permissions (read-only SQLite URI + `tccutil reset`), on-demand Network Snapshot (`proc_pidfdinfo` for current UID, `EPERM` marking for root daemons), and Browser Extensions (Safari, Chrome, Edge, Brave, Arc, Firefox)
+- **Navigation Rail** — compact `48pt` Liquid Glass vertical navigation rail (`GlassEffectContainer`) with `⌘1`–`⌘9` shortcuts
+- **Trash-by-default** — Cleanup, App Uninstaller, Disk Space Analyzer, Duplicate Finder, and Startup Services move files to macOS Trash via `trashItem(at:)` by default; permanent removal (`removeItem(at:)`) is strictly opt-in
+- **Smart Cleanup** — expanded catalog to 2,427 path definitions covering 305 apps and 105 developer toolchains; `.zip` central-directory inspection without mounting for installer images; sibling project marker verification for aged build artifacts; guarded Font Cache reset with confirmation; APFS reclaimable space delta; adaptive debug log panel
+- **Forensic Uninstaller** — automatic Dock icon cleanup (`com.apple.dock`) with multi-version protection; inline TCC permission chips on app cards; standalone orphaned residuals cleanup with privilege escalation fallback
+- **Startup Services** — BTM Login Items (`sfltool dumpbtm`), `SecStaticCode` signature and notarization checks (`Needs Attention` filter), and disabling/enabling user agents and background monitors
+- **Disk Space Analyzer** — symlink skipping, hardlink inode deduplication, and exclusion of `.framework`, `.dSYM`, and document bundles from the Apps category
+- **Duplicate Finder** — high-resolution photo previews, middle-truncation path formatting, and Smart Selection actions
+- **Apple Intelligence** — read-only Apple Intelligence storage overview in Settings → Automation
+
 ## 2.3.0
 
 Forensic uninstaller pipeline, cleanup history, service deletion, and expanded catalog.

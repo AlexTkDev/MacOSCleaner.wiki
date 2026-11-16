@@ -23,12 +23,12 @@ Select a file and press Space to preview it with the system Quick Look panel —
 
 ## File Categories
 
-Recursive category filters: Videos, Audio, Photos, Apps, Documents, Archives (or All).
+Recursive category filters: Videos, Audio, Photos, Apps, Documents, Archives (or All). `.framework`, `.dSYM`, and document bundles are excluded from the Apps category.
 
 ## Sizing
 
-Sizes use APFS allocated blocks (`totalFileAllocatedSizeKey`) so reported usage matches what the disk actually holds. Dataless iCloud items (not yet downloaded) are skipped to avoid misleading counts.
+Sizes use APFS allocated blocks (`totalFileAllocatedSizeKey`) so reported usage matches what the disk actually holds. Symlinks are skipped, hardlinks are deduplicated by inode, and dataless iCloud items (not yet downloaded) are skipped to avoid misleading counts.
 
 ## Trash Action
 
-Files are moved to Trash (recoverable) only for Review‑Only categories; normal deletions are permanent. Deletion is blocked for system directories and for files protected by the system privacy layer.
+Files are moved to Trash (`trashItem(at:)`) by default; permanent removal is strictly opt-in. Deletion is blocked for system directories and for files protected by the system privacy layer.

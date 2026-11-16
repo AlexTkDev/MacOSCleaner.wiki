@@ -1,6 +1,6 @@
 ## Navigation
 
-The app uses a floating glass pill bar with 8 sections: Dashboard, Cleanup, Disk Space, Duplicates, Uninstaller, Processes, Startup Services, and Settings. Switch sections with the bar or `⌘1`–`⌘8`.
+The app uses a compact `48pt` Liquid Glass navigation rail with 9 sections: Dashboard, Cleanup, Disk Space, Duplicates, Uninstaller, Processes, Startup Services, Privacy, and Settings. Switch sections with the rail or `⌘1`–`⌘9`.
 
 ## Dashboard
 
@@ -43,4 +43,8 @@ The process list updates on launch. Use the toolbar to switch between Flat and G
 
 ## Startup Services
 
-Scan detects LaunchAgents and LaunchDaemons. Use the toggle to load or unload any service, Show in Finder to reveal the plist, or delete a third-party service (confirmation required). Services are categorized as User, Third-party, or System.
+Scan detects LaunchAgents, LaunchDaemons, and BTM Login Items. Use the toggle to enable/disable or load/unload a service, **Needs Attention** to filter unsigned or unnotarized items, Show in Finder to reveal the plist, or delete a third-party service (confirmation required). Services are categorized as User, Third-party, or System.
+
+## Privacy Inspector
+
+Go to **Privacy** (`⌘8`) to inspect TCC permissions, capture an on-demand active socket snapshot, or review installed browser extensions across Safari, Chrome, Edge, Brave, Arc, and Firefox.

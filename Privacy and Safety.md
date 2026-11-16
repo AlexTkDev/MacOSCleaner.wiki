@@ -17,11 +17,11 @@ All scanning, hashing, and analysis happens locally:
 
 ## Deletion Safety
 
-- Files are moved to Trash (recoverable) for Review‑Only categories only; normal cleanup deletes items permanently. Optional immediate emptying requires explicit confirmation
-- "Bypass Trash on Uninstall" is a separate opt-in setting with an explicit irreversible-deletion warning
+- Cleanup, App Uninstaller, Disk Space Analyzer, Duplicate Finder, and Startup Services move files to macOS Trash via `trashItem(at:)` by default for recoverable deletion
+- Permanent removal (`removeItem(at:)`) is strictly opt-in via "Bypass Trash on Uninstall" or "Empty Trash During Cleanup" in Settings → Cleanup (both show irreversible-deletion warnings)
 - Wholesale Trash deletion is disabled — permanent deletion applies only to items explicitly selected in the current session
 - `~/.Trash` itself is never deleted
-- `SafetyManager` enforces strict allowed roots and blocks critical paths: `/System`, `/usr`, `/bin`, `/sbin`, `/etc`, `/var`, `~/.ssh`, `~/Documents`, `~/Desktop`, IDE settings (`.vscode`, `.idea`, `.zed`), Finder sidebar favorites, the running app bundle, and more
+- `SafetyManager` enforces strict allowed roots and blocks critical paths: `/System`, `/usr`, `/bin`, `/sbin`, `/etc`, `/var`, `~/.ssh`, `~/Documents`, `~/Desktop`, `.env`/`.npmrc`/`.yarnrc`/`.pypirc`, IDE settings (`.vscode`, `.idea`, `.zed`), Finder sidebar favorites (`FavoriteItems.sfl3` / `.sfl4`), the running app bundle, and more
 - Symlinks are resolved and validated immediately before deletion
 - Script and configuration files are never executed
 
@@ -42,9 +42,11 @@ Nothing is deleted without explicit user action:
 
 The app asks for the minimum permissions it needs:
 
-- **Full Disk Access** — required to scan system cache directories. Guidance is shown if access is later revoked, and can be dismissed permanently
+- **Full Disk Access** — required to scan system cache directories and read the user TCC database in [[Privacy Inspector]]. Guidance is shown if access is later revoked, and can be dismissed permanently
+- **Automation (optional)** — used only when clicking a Chromium extension in Privacy Inspector to open its exact management tab (falls back to copying the URL if denied)
 - No network permissions are requested
 - No background daemons or launch agents are installed
+- Privacy Inspector runs strictly on demand: TCC databases are opened read-only (`?mode=ro&immutable=1`), and `proc_pidfdinfo` network snapshots only inspect sockets owned by the current user (`UID`)
 
 ## Data on Disk
 

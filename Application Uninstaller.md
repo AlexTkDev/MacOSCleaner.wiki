@@ -2,7 +2,7 @@ The Application Uninstaller removes applications along with their related files:
 
 ## How It Works
 
-The uninstaller matches an app against the built-in app catalog (2,343 cataloged remnant paths) and scans the filesystem for residual files using 30 evidence types, including Bundle ID, Team ID, Spotlight metadata, and Launch Services records. Candidate matching uses word-boundary rules to prevent false positives.
+The uninstaller matches an app against the built-in app catalog (2,427 cataloged remnant paths) and scans the filesystem for residual files using 30 evidence types, including Bundle ID, Team ID, Spotlight metadata, and Launch Services records. Candidate matching uses word-boundary rules to prevent false positives.
 
 ## Uninstallation Pipeline
 
@@ -12,7 +12,9 @@ Removal runs in three stages:
 2. **`launchd` bootout** — bundled helper services are unloaded from `launchd`
 3. **File trashing** — app bundle and related files are moved to Trash; administrator password is requested if elevated paths are involved
 
-Apps that contain only Intel binaries are marked with an **Intel-only** badge.
+When enabled in Settings → Cleanup, the uninstaller also removes the app's Dock icon (`com.apple.dock`) with multi-version protection so other installed versions of the same app keep their Dock tiles.
+
+Apps that contain only Intel binaries (`executableArchitectures`) are marked with an **Intel-only** badge. Application cards also show inline TCC privacy permission chips that link directly to [[Privacy Inspector]].
 
 ## Tabs
 

@@ -1,14 +1,14 @@
 ## What does MacOSCleaner do?
 
-Scans the system for caches, logs, and other removable content, lets you review everything before deleting, and provides an uninstaller, duplicate file finder, disk space analyzer, process manager, and startup services manager.
+Scans the system for caches, logs, and other removable content, lets you review everything before deleting, and provides an uninstaller, duplicate file finder, disk space analyzer, privacy inspector, process manager, and startup services manager.
 
 ## Is it safe?
 
-Everything is reviewed manually. Only Review‑Only items are moved to Trash first (recoverable); normal cleanup deletes items permanently. Critical system paths are blocked, and risky categories are pre-unselected. See [[Privacy and Safety]].
+Everything is reviewed manually. Cleanup, App Uninstaller, Disk Space Analyzer, Duplicate Finder, and Startup Services move files to macOS Trash (`trashItem(at:)`) by default for recoverable deletion; permanent removal is strictly opt-in. Critical system paths are blocked, and risky categories are pre-unselected. See [[Privacy and Safety]].
 
 ## Does it need Full Disk Access?
 
-Yes. Full Disk Access is required to scan system cache directories. The app requests it on first launch. Without it, scanning is limited to user-accessible paths, and guidance is shown if access is later revoked.
+Yes. Full Disk Access is required to scan system cache directories and read the user TCC database in [[Privacy Inspector]]. The app requests it on first launch. Without it, scanning is limited to user-accessible paths, and guidance is shown if access is later revoked.
 
 ## Does it collect data?
 
@@ -32,7 +32,7 @@ Yes. See [[Siri & Automation]] for commands, and enable or disable each command 
 
 ## Can I undo a cleanup?
 
-Only items in Review‑Only categories can be restored from Trash. Normal cleanup permanently deletes items; undo is not possible for them. If "Empty Trash During Cleanup" or "Empty Trash Immediately" is enabled, files are permanently deleted and cannot be restored.
+Yes, by default. Items removed by Cleanup, App Uninstaller, Disk Space Analyzer, Duplicate Finder, and Startup Services are moved to macOS Trash and can be restored from there. If "Bypass Trash on Uninstall" or "Empty Trash During Cleanup" is enabled in Settings → Cleanup, files are permanently deleted and cannot be restored.
 
 ## What's the difference between Safe, Moderate, Dangerous, and Protected categories?
 
@@ -71,7 +71,15 @@ Model weights downloaded by tools like Ollama or LM Studio are your personal dat
 
 ## Where does the app get its data about apps?
 
-From a bundled catalog (2,343 path definitions for 304 apps and 92 toolchains) plus live filesystem evidence. See [[Architecture]].
+From a bundled catalog (2,427 path definitions for 305 apps and 105 toolchains) plus live filesystem evidence. See [[Architecture]].
+
+## Why do some network processes show `EPERM` in Privacy Inspector?
+
+Non-root inspection via `proc_pidfdinfo` only sees sockets of processes owned by your current user (`UID`). System and root daemons are marked restricted (`EPERM`).
+
+## Can Privacy Inspector disable browser extensions directly?
+
+No. Browser extension inspection is read-only. Clicking an extension opens the browser's extension management page so you can disable or remove it there.
 
 ## Is the uninstaller complete for every app?
 

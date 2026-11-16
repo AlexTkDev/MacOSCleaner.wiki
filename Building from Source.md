@@ -8,8 +8,8 @@
 
 ```bash
 git clone https://github.com/AlexTkDev/MacOSCleaner.git
-cd MacOSCleaner
-xcodegen generate
+cd MacOSCleaner/MacOSCleaner
+xcodegen
 open MacOSCleaner.xcodeproj
 ```
 

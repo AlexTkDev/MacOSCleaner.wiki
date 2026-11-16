@@ -10,7 +10,7 @@ When enabled, the app sends a description of a file, process, or service to the 
 - Apple Silicon
 - On-device models must be downloaded in System Settings (Apple Intelligence)
 
-Settings → Automation shows a readiness status for the local model, with a refresh control.
+Settings → Automation shows a readiness status for the local model with a refresh control, plus a read-only Apple Intelligence storage overview of system assets and readable caches.
 
 ## Privacy
 

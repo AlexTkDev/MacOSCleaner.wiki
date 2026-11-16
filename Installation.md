@@ -5,14 +5,18 @@
 
 ## Download (DMG)
 
-Download the latest signed DMG from [GitHub Releases](https://github.com/AlexTkDev/MacOSCleaner/releases/latest).
+Download the latest `.dmg` from [GitHub Releases](https://github.com/AlexTkDev/MacOSCleaner/releases/latest).
 
-Mount the DMG and drag MacOSCleaner.app to your Applications folder.
+Open the `.dmg` and drag `MacOSCleaner.app` into `/Applications`.
 
-If macOS blocks the app:
+On macOS 26, Gatekeeper may block the first open ("Apple could not verify MacOSCleaner is free of malware") because the app is ad-hoc signed. Only bypass this for the DMG from the official GitHub Releases page:
+
+1. Move `MacOSCleaner.app` to `/Applications`.
+2. Try to open it once, then go to **System Settings → Privacy & Security**, scroll down, click **Open Anyway**, and confirm.
+3. Or, in Terminal:
 
 ```bash
-sudo xattr -r -c /Applications/MacOSCleaner.app
+xattr -dr com.apple.quarantine /Applications/MacOSCleaner.app
 ```
 
 ## Build from Source
@@ -21,4 +25,4 @@ See [[Building from Source]].
 
 ## First Launch
 
-The app requests Full Disk Access on first run. This is required to scan system cache directories. Follow the instructions in the permissions dialog.
+The app requests Full Disk Access on first run. This is required to scan system cache directories and read the user TCC database. Follow the instructions in the permissions dialog.

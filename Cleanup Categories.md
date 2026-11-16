@@ -53,4 +53,4 @@ Every registered path is classified into a purpose that determines how the app m
 | `shared` | Shared with other apps, never automatic |
 | `user_content` | Personal content, opt-in only |
 
-The registry database (2,343 paths, 304 apps, 92 toolchains) is described in [[Architecture]].
+The registry database (2,427 paths, 305 apps, 105 toolchains) is described in [[Architecture]]. All deletions move items to macOS Trash (`trashItem(at:)`) by default; permanent removal is strictly opt-in.

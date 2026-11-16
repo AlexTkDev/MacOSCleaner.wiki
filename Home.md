@@ -1,16 +1,17 @@
-MacOSCleaner v2.3.0 is a native macOS utility for reclaiming disk space, uninstalling applications, and managing system resources.
+MacOSCleaner v3.0.0 is a native macOS utility for reclaiming disk space, uninstalling applications, inspecting privacy permissions, and managing system resources.
 
 Built with SwiftUI for Apple Silicon. No telemetry. No background daemons. Localized into 14 languages.
 
 ## Features
 
-- **[[Smart Cleanup]]** — 55+ categories of caches, logs, dev artifacts, and junk files
+- **[[Smart Cleanup]]** — 55+ categories of caches, logs, dev artifacts, and junk files across 305 apps and 105 toolchains
 - **[[Duplicate File Finder]]** — staged SHA-256 detection with master-detail review UI
-- **[[Disk Space Analyzer]]** — folder drill-down with breadcrumbs and Quick Look
-- **[[Application Uninstaller]]** — forensic residual detection (30 evidence types)
+- **[[Disk Space Analyzer]]** — folder drill-down with breadcrumbs, honest APFS sizing, and Quick Look
+- **[[Application Uninstaller]]** — forensic residual detection (30 evidence types, 2,427 cataloged paths) and Dock cleanup
+- **[[Privacy Inspector]]** — TCC permissions, on-demand network socket snapshots, and browser extensions
 - **[[Siri & Automation]]** — App Intents for Shortcuts, Siri, and Automator
 - **[[Process Manager]]** — monitor and terminate processes with protection rules
-- **[[Startup Services]]** — manage and remove LaunchAgents and LaunchDaemons
+- **[[Startup Services]]** — manage LaunchAgents, LaunchDaemons, and BTM Login Items with signature checks
 - **[[Apple Intelligence]]** — on-device AI verdicts for cleanup candidates
 
 ## Quick Start
