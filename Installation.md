@@ -19,6 +19,13 @@ On macOS 26, Gatekeeper may block the first open ("Apple could not verify MacOSC
 xattr -dr com.apple.quarantine /Applications/MacOSCleaner.app
 ```
 
+To verify the downloaded `.dmg` checksum against the SHA-256 digest published on [GitHub Releases](https://github.com/AlexTkDev/MacOSCleaner/releases) and inspect the app signature:
+
+```bash
+shasum -a 256 MacOSCleaner.dmg
+codesign -dv --verbose=4 /Applications/MacOSCleaner.app
+```
+
 ## Build from Source
 
 See [[Building from Source]].

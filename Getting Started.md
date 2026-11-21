@@ -4,7 +4,7 @@ The app uses a compact `48pt` Liquid Glass navigation rail with 9 sections: Dash
 
 ## Dashboard
 
-Shows disk usage, system info, cleanup statistics, and recent operations. Press `⌘Y` to open the full cleanup history. This is the default landing page.
+Shows live progressive disk usage rings (`Free`/`Total`, `% Used`, category counters), system info, cleanup statistics, and recent operations. Press `⌘Y` to open the full cleanup history. This is the default landing page.
 
 ## Smart Cleanup
 
@@ -14,12 +14,18 @@ Shows disk usage, system info, cleanup statistics, and recent operations. Press 
 4. Click **Start Scan** for an extended scan of all categories
 5. Review results — each category shows a risk badge (Safe, Moderate, Dangerous, Protected)
 6. Select items to remove (risky and personal-content groups start unselected)
-7. Click **Clean Now**
+7. Click **Clean Now** (if Font Cache or other restart-sensitive items were cleaned, a post-cleanup restart card is shown)
+
+## Disk Space Analyzer
+
+1. Go to **Disk Space** (`⌘3`)
+2. Select a folder (including user-selected folders on external volumes) and start the on-demand scan
+3. Drill down with breadcrumbs, filter by category, press Space for Quick Look, or move items to Trash
 
 ## Find Duplicate Files
 
 1. Go to **Duplicates**
-2. Choose a folder (Home, Downloads, Documents, or custom)
+2. Choose a folder (Home, Downloads, Documents, or custom, including explicitly selected external volumes)
 3. Click **Start Scan**
 4. Review duplicate groups side-by-side in the split view; press Space for Quick Look
 5. Adjust selection with smart strategies (Keep Oldest by default), then move selected copies to Trash
@@ -27,11 +33,11 @@ Shows disk usage, system info, cleanup statistics, and recent operations. Press 
 ## Uninstall an App
 
 1. Go to **Uninstaller**
-2. Select an app from the list or drag an `.app` bundle onto the drop zone
-3. Wait for the deep scan to finish
+2. Select an app from the list (including writable external `/Volumes/.../Applications`) or drag an `.app` bundle onto the drop zone
+3. Wait for the deep scan to finish (a status banner appears if Spotlight indexing is disabled)
 4. Review related files grouped by confidence tier
 5. Click **Uninstall**
-6. If leftover files remain, the post-uninstall leftovers sheet appears
+6. If leftover files remain, the post-uninstall leftovers sheet appears; if system daemons or extensions were removed, a restart banner is offered
 
 ## Automate Cleanup
 

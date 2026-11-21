@@ -2,12 +2,12 @@
 
 ```
 MacOSCleaner/
-├── App/                 App lifecycle, RootView, NavigationRailView
+├── App/                 App lifecycle, RootView, NavigationRailView, WorkspaceStore
 ├── Features/            Feature modules (one per capability)
 ├── Domains/             Domain logic (cleanup engine, process management, startup services)
-├── Infrastructure/      SafetyManager, TrashManager, CommandRunner, scanners, caches
+├── Infrastructure/      SafetyManager, TrashManager, CommandRunner, AppIconCache, CrashSignalHandler, SpotlightMetadata, scanners, caches
 ├── Models/              Shared data models and navigation definitions
-├── SharedViews/         Reusable UI components (WorkspaceHeaderBar, GlassPillPicker, CompactSearchField)
+├── SharedViews/         Reusable UI components (WorkspaceHeaderBar, GlassPillPicker, CompactSearchField, CachedFileIconView, ScanStatusPill)
 ├── Resources/           Localized strings (14 languages), catalog data
 ├── project.yml          XcodeGen project definition
 └── scripts/             Build-time tools
@@ -17,11 +17,11 @@ MacOSCleaner/
 
 Each feature is a self-contained module:
 
-- `Dashboard` — disk usage rings, system info, cleanup history card and History window (`⌘Y`)
-- `Cleanup` — scan UI (base + extended), cleanup execution, adaptive debug log panel
-- `DiskAnalyzer` — folder scanning with breadcrumb navigation, honest APFS sizing, Quick Look preview, search
-- `Duplicates` — duplicate detection with master-detail review UI and high-resolution photo previews
-- `Uninstaller` — app removal with deep scan, Dock tile cleanup (`DockTileManager`), inline TCC chips, orphan detection with evidence scoring, post-uninstall leftovers sheet, helper-app collapsing
+- `Dashboard` — live progressive `DiskRingsChartView` (`Free`/`Total`, `% Used`, category counters, orbital ring sweeps), system info, cleanup history card and History window (`⌘Y`)
+- `Cleanup` — scan UI (base + extended), cleanup execution, post-cleanup system restart recommendations, adaptive debug log panel
+- `DiskAnalyzer` — on-demand folder scanning with breadcrumb navigation, honest APFS sizing, external volume support, Quick Look preview, search
+- `Duplicates` — duplicate detection with master-detail review UI, dataless iCloud skip protection, and high-resolution photo previews
+- `Uninstaller` — `UninstallerViewModel`, `ResidualScanIndex` single-pass indexing, in-process `SecStaticCode` (`CodesignCache`), bounded `PlistContentCache` / `DirectorySizeCache` / `LSRegisterCache`, `DeletionPolicy`, Dock tile cleanup (`DockTileManager`), inline TCC chips, `OrphanScanner` with Homebrew/MacPorts/Nix and SDK guards, post-uninstall leftovers sheet, helper-app collapsing, restart banner for system components
 - `Privacy` — TCC permissions (`TCCService`), on-demand network socket snapshots (`NetworkSnapshotService`), browser extensions (`BrowserExtensionScanner`)
 - `Updates` — in-app update notification sheet, update prompt controller
 - `Processes` — process list and control
@@ -35,7 +35,7 @@ Each feature is a self-contained module:
 - **Cleanup** — `CleanupEngine` (per-category logic), `CleanupCoordinator` (orchestration, app soft-quit, review-only leaf selection), `DuplicateFinderEngine`, `TimeMachineScanner`, `SystemMaintenanceService` (Spotlight reindex), `TransactionJournal`, registry types
 - **ProcessManagement** — `ProcessManager`, `AppQuitter` (3-second graceful quit, then force-terminate), `ProcessSafetyPolicy` (protected process blocklist)
 - **StartupServices** — `LaunchServiceManager`, `LaunchdControl` (bootout/disable)
-- **Infrastructure** — `SafetyManager` (path protection with strict allowed roots), `TrashManager` (`trashItem(at:)` default, opt-in `removeItem(at:)`), `PosixScanner`, `ProjectArtifactRules`, `ZipCentralDirectoryInspector`, `CommandRunner`, `UpdateChecker`, `PermissionsManager`
+- **Infrastructure** — `SafetyManager` (path protection with strict allowed roots and external-volume rules blocking volume roots, Time Machine backups, `.Spotlight-V100`, `.Trashes`), `TrashManager` (`trashItem(at:)` default, opt-in `removeItem(at:)`), `AppIconCache` (off-main `RenderGate` max 4 concurrent, 64/128px downsampling, 512 entries / 32 MB cap), `FileManager+Size` (iterative POSIX `fstatat` sizing with `SF_DATALESS` skipping and inode cycle protection), `SpotlightMetadata` (nil-safe `MDItemCreate` wrapper with `contentAccessDate` fallback), `CrashSignalHandler` (async-signal-safe `SIGABRT`/`SIGSEGV`/`SIGBUS` handling), `PosixScanner`, `ProjectArtifactRules`, `ZipCentralDirectoryInspector`, `CommandRunner`, `UpdateChecker`, `PermissionsManager`
 
 ## Path Registry
 
@@ -90,7 +90,7 @@ The `AppIntents` feature declares five intents exposed to Siri/Shortcuts/Automat
 
 ## Root View
 
-The app uses a compact `48pt` Liquid Glass navigation rail (`NavigationRailView` inside `GlassEffectContainer`): Dashboard, Cleanup, Disk Space, Duplicates, Uninstaller, Processes, Startup Services, Privacy, Settings — mapped to `⌘1`–`⌘9`. Switching the language reloads the interface via a view identity change.
+The app uses a compact `48pt` Liquid Glass navigation rail (`NavigationRailView` inside `GlassEffectContainer`): Dashboard, Cleanup, Disk Space, Duplicates, Uninstaller, Processes, Startup Services, Privacy, Settings — mapped to `⌘1`–`⌘9`. Long-lived `WorkspaceStore` anchors feature view models in `RootView` so tab switches and language reloads preserve cached scan results without re-scanning.
 
 ## Threading & Swift 6
 

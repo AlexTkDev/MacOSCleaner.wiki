@@ -2,7 +2,9 @@ The Disk Space Analyzer shows where disk space is used inside a selected folder.
 
 ## Usage
 
-1. Select a folder (Home, Downloads, Documents, Desktop, or any custom folder)
+Scanning runs on demand when you choose a folder and start analysis (switching tabs does not trigger automatic re-scans):
+
+1. Select a folder (Home, Downloads, Documents, Desktop, or any custom folder, including user-selected folders on external volumes)
 2. The analyzer walks the folder (hidden files are skipped) and sorts files by size
 3. Filter by file category or use the search bar
 4. Navigate into subfolders with breadcrumb navigation
@@ -31,4 +33,4 @@ Sizes use APFS allocated blocks (`totalFileAllocatedSizeKey`) so reported usage 
 
 ## Trash Action
 
-Files are moved to Trash (`trashItem(at:)`) by default; permanent removal is strictly opt-in. Deletion is blocked for system directories and for files protected by the system privacy layer.
+Files are moved to Trash (`trashItem(at:)`) by default; permanent removal is strictly opt-in. Deletion is blocked for system directories, `/Volumes` roots, Time Machine backups, OS metadata folders (`.Spotlight-V100`, `.Trashes`), and files protected by the system privacy layer.

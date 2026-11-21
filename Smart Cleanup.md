@@ -20,10 +20,10 @@ The Cleanup page has two sections:
 ## Scan Process
 
 1. **Idle** — choose additional options and optional categories to include
-2. **Scanning** — categories are scanned simultaneously. Progress shows step count and current task
-3. **Preview** — results grouped by category. Each item shows size, risk level, and modification date
+2. **Scanning** — categories are scanned simultaneously (`xcode-select -p` and `simctl` availability are checked beforehand so Macs without Xcode do not get spurious Command Line Tools install popups). Progress shows step count and current task; `WorkspaceStore` preserves scan results across tab switches
+3. **Preview** — results grouped by category. Each item shows size, risk level, and modification date (`Review manually` entries in Dynamic Cache Discovery are deduplicated)
 4. **Execute** — selected items are moved to macOS Trash (`trashItem(at:)`) by default for recoverable deletion; permanent removal (`removeItem(at:)`) is strictly opt-in (via Settings → Cleanup). Trash is emptied at the end of the operation only when enabled
-5. **Complete** — summary of freed space (including APFS reclaimable space delta), cleaned items, skipped paths, and a partial-cleanup reason when some items could not be removed
+5. **Complete** — summary of freed space (including APFS reclaimable space delta), cleaned items, skipped paths, a partial-cleanup reason when some items could not be removed, and a post-cleanup system restart card when recommended (escalating to **Restart Required** after Font Cache resets via the standard `loginwindow` restart dialog)
 
 ## Risk Levels
 
@@ -71,7 +71,7 @@ Every path in the database is classified:
 
 ## Safety
 
-All cleanup operations go through `SafetyManager`, which enforces strict allowed roots and blocks `/System`, `/usr`, `/bin`, `~/.ssh`, IDE settings, and other critical paths. Symlinks are validated immediately before deletion. Files are trashed, not permanently deleted; `~/.Trash` itself is never deleted.
+All cleanup operations go through `SafetyManager`, which enforces strict allowed roots and blocks `/System`, `/usr`, `/bin`, `~/.ssh`, IDE settings, `/Volumes` roots, and other critical paths. Browser cleanup is limited to exact cache templates per bundle ID so profiles and extensions stay deselected. Symlinks are validated immediately before deletion. Files are trashed, not permanently deleted; `~/.Trash` itself is never deleted.
 
 ## Debug Mode
 

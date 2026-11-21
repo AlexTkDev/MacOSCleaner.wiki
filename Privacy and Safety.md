@@ -22,7 +22,9 @@ All scanning, hashing, and analysis happens locally:
 - Wholesale Trash deletion is disabled — permanent deletion applies only to items explicitly selected in the current session
 - `~/.Trash` itself is never deleted
 - `SafetyManager` enforces strict allowed roots and blocks critical paths: `/System`, `/usr`, `/bin`, `/sbin`, `/etc`, `/var`, `~/.ssh`, `~/Documents`, `~/Desktop`, `.env`/`.npmrc`/`.yarnrc`/`.pypirc`, IDE settings (`.vscode`, `.idea`, `.zed`), Finder sidebar favorites (`FavoriteItems.sfl3` / `.sfl4`), the running app bundle, and more
-- Symlinks are resolved and validated immediately before deletion
+- **External volume guards** — Cleanup never auto-targets `/Volumes` roots. Uninstaller, Disk Space Analyzer, and Duplicate Finder act only on user-selected external paths while blocking volume roots, Time Machine backups, and OS metadata folders (`.Spotlight-V100`, `.Trashes`); read-only or ejected volumes report explicit deletion failures instead of silently succeeding
+- **Browser & service guards** — browser cleanup uses exact cache templates per bundle ID (`DeletionPolicy`, `browserSpecs`), and Uninstaller preserves Chrome/Chromium extensions, Local Storage, IndexedDB, Cookies, and Login Data unless explicitly checked. `OrphanScanner` checks Homebrew Cellar/`opt` and executable targets so active Homebrew, MacPorts, and Nix services, `tvappservices.*` containers, and shared SDKs (`io.sentry`, `com.plausiblelabs.crashreporter`, `com.google.keystone`, `com.crashlytics.*`) are not falsely flagged
+- Symlinks are resolved and validated immediately before deletion, and dataless iCloud items (`SF_DATALESS`) are skipped during sizing and scanning
 - Script and configuration files are never executed
 
 ## Scanning Is Non-Destructive

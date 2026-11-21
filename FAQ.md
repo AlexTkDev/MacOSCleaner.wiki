@@ -89,6 +89,18 @@ No. Some apps have known difficult-to-remove components. The uninstaller shows a
 
 The UI is localized into 14 languages: English, Русский, Українська, Deutsch, Français, Español, Italiano, 日本語, 简体中文, 繁體中文, 한국어, Polski, Português (Brasil), العربية. Pull requests adding or fixing translations are welcome. See [[Contributing]].
 
+## Does it work if Spotlight indexing is disabled?
+
+Yes. When Spotlight indexing is disabled (`mdutil -a -i off`), the Uninstaller still lists apps and runs deep scans using filesystem indexing (`ResidualScanIndex`) and `contentAccessDate` fallback, skipping `mdfind` lookups and displaying a Spotlight status banner.
+
+## Can I scan external drives (`/Volumes/...`)?
+
+Smart Cleanup never auto-targets `/Volumes` roots. However, Disk Space Analyzer, Duplicate Finder, and Application Uninstaller support user-selected folders or writable `<ExternalVolume>/Applications` bundles on external volumes while keeping volume roots, Time Machine backups, and OS metadata folders (`.Spotlight-V100`, `.Trashes`) blocked.
+
+## Why does the app recommend restarting after some cleanups or uninstalls?
+
+Resetting the Font Cache or removing system daemons, `.kext`/`.systemextension` bundles, privileged helpers, or hardware plug-ins requires macOS to reload system caches or kernel/system state. MacOSCleaner shows a restart recommendation (or **Restart Required** for Font Cache) wired to the standard `loginwindow` restart dialog.
+
 ## Where do I see what was cleaned?
 
 Every cleanup is recorded. Recent operations are shown on the Dashboard; press `⌘Y` to open the full cleanup history with search and sorting.

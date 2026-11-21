@@ -21,7 +21,7 @@ Hashing runs in Swift actors for race-free parallelism.
 
 ## Scan Exclusions
 
-System directories, the Library folder, VCS folders (`.git`, `.svn`), build artifacts (DerivedData, `node_modules`, `Pods`, `.build`), caches, and app bundles are never scanned. Source code, fonts, databases, and localization files are excluded from results — they are never suggested for deletion.
+System directories, the Library folder, VCS folders (`.git`, `.svn`), build artifacts (DerivedData, `node_modules`, `Pods`, `.build`), caches, app bundles, and dataless iCloud items are never scanned. Source code, fonts, databases, and localization files are excluded from results — they are never suggested for deletion. External volumes (`/Volumes/...`) are scanned only when explicitly selected by the user; volume roots, Time Machine backups, and OS metadata folders (`.Spotlight-V100`, `.Trashes`) stay blocked.
 
 ## Smart Selection
 

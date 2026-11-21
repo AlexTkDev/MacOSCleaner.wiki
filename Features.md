@@ -1,20 +1,20 @@
-Features in MacOSCleaner v3.0.0.
+Features in MacOSCleaner v3.0.1.
 
 ## Smart Cleanup
 
-Scans 55+ categories in parallel using a database of 2,427 path definitions covering 305 apps and 105 CLI toolchains. Covers base cleanup (system caches, app logs, browser caches), aged project-local build artifacts (verified by sibling project markers), forgotten installer images (`.dmg`, `.pkg`, `.iso`, and `.zip` central-directory inspection without mounting), local AI models (Claude Code, Ollama, MLX, Hugging Face, WhisperKit), and safe Time Machine snapshot thinning (`thinlocalsnapshots`). Includes review-only categories deselected by default, guarded Font Cache reset with confirmation, APFS reclaimable space delta, adaptive debug log panel, and a cleanup history window (`⌘Y`). See [[Smart Cleanup]].
+Scans 55+ categories in parallel using a database of 2,427 path definitions covering 305 apps and 105 CLI toolchains. Covers base cleanup (system caches, app logs, browser caches using exact cache templates per bundle ID so profiles and extensions stay deselected), aged project-local build artifacts (verified by sibling project markers), forgotten installer images (`.dmg`, `.pkg`, `.iso`, and `.zip` central-directory inspection without mounting), local AI models (Claude Code, Ollama, MLX, Hugging Face, WhisperKit), and safe Time Machine snapshot thinning (`thinlocalsnapshots`). Checks `xcode-select -p` and `simctl` availability before invoking `xcrun` to avoid spurious Xcode CLT prompts. Includes review-only categories deselected by default, guarded Font Cache reset with confirmation, post-cleanup system restart recommendations (escalating to **Restart Required** after Font Cache reset via the `loginwindow` restart dialog), APFS reclaimable space delta, adaptive debug log panel, and a cleanup history window (`⌘Y`). See [[Smart Cleanup]].
 
 ## Duplicate File Finder
 
-Master-detail split interface (`HSplitView`) with side-by-side group and file inspection. Staged detection pipeline: file size → 4 KB header hash → full SHA-256. Quick Look previews (Space), high-resolution photo previews, middle-truncation path formatting, and smart selection actions (`Select All Duplicates`, `Deselect All`). Moves selected files to Trash by default. See [[Duplicate File Finder]].
+Master-detail split interface (`HSplitView`) with side-by-side group and file inspection. Staged detection pipeline: file size → 4 KB header hash → full SHA-256. Skips dataless iCloud items, supports Quick Look previews (Space), high-resolution photo previews, middle-truncation path formatting, and smart selection actions (`Select All Duplicates`, `Deselect All`). External volumes are scanned only when explicitly selected. Moves selected files to Trash by default. See [[Duplicate File Finder]].
 
 ## Disk Space Analyzer
 
-Folder drill-down with breadcrumb navigation, honest APFS allocated block sizing (`totalFileAllocatedSizeKey`), symlink skipping, hardlink inode deduplication, recursive category filters (Videos, Audio, Photos, Apps, Documents, Archives — excluding `.framework`/`.dSYM`/document bundles from Apps), and search. Preview files with Quick Look (Space). Dataless iCloud items are skipped for safety. See [[Disk Space Analyzer]].
+On-demand folder drill-down with breadcrumb navigation, honest APFS allocated block sizing (`totalFileAllocatedSizeKey`), symlink skipping, hardlink inode deduplication, recursive category filters (Videos, Audio, Photos, Apps, Documents, Archives — excluding `.framework`/`.dSYM`/document bundles from Apps), and search. Supports user-selected folders on external volumes (while blocking volume roots, Time Machine backups, and OS metadata folders). Preview files with Quick Look (Space). Dataless iCloud items are skipped for safety. See [[Disk Space Analyzer]].
 
 ## Application Uninstaller
 
-Forensic residual detection across 30 evidence types (Bundle ID, Team ID, Spotlight metadata, Launch Services) and 2,427 cataloged remnant paths. 3-stage pipeline: soft quit → `launchd` helper bootout → file trashing. Automatic Dock icon cleanup (`com.apple.dock`) with multi-version protection, inline TCC privacy permission chips on app cards, word-boundary matching, Intel-only app badges, and standalone orphaned residuals cleanup with privilege escalation fallback. See [[Application Uninstaller]].
+Forensic residual detection across 30 evidence types (Bundle ID, Team ID, Spotlight metadata, Launch Services) and 2,427 cataloged remnant paths, including `/Applications`, `~/Applications`, writable external `/Volumes/.../Applications`, and symlinked `.app` bundles. Uses a single-pass indexed deep scan (`ResidualScanIndex`), in-process `SecStaticCode` signature checks, lazy off-main `AppIconCache`, iterative POSIX `fstatat` directory sizing, and Spotlight-off resilience (`SpotlightMetadata`). 3-stage pipeline: soft quit → `launchd` helper bootout → file trashing, with a restart recommendation banner when removing system daemons, `.kext`/`.systemextension` bundles, privileged helpers, or hardware plug-ins. Automatic Dock icon cleanup (`com.apple.dock`) with multi-version protection, inline TCC privacy permission chips on app cards, word-boundary matching, Intel-only app badges, browser profile/extension preservation, and standalone orphaned residuals cleanup with Homebrew/MacPorts/Nix protection and privilege escalation fallback. See [[Application Uninstaller]].
 
 ## Privacy Inspector
 
@@ -47,7 +47,7 @@ Spotlight reindex requests administrator authorization.
 
 ## Dashboard
 
-Shows disk usage activity rings, system info (model, OS, CPU, RAM), cleanup history, and statistics. Recent operations summary with a dedicated History window (⌘Y).
+Shows live progressive disk usage activity rings (`DiskRingsChartView` with `Free`/`Total` capacity, `% Used`, category progress counters, and orbital ring sweeps during scans; 0% animation CPU when idle or with Reduce Motion), system info (model, OS, CPU, RAM), cleanup history, and statistics. Long-lived `WorkspaceStore` preserves scan results across tab switches and language reloads. Recent operations summary with a dedicated History window (⌘Y).
 
 ## Localization
 
