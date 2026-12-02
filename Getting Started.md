@@ -4,17 +4,21 @@ The app uses a compact `48pt` Liquid Glass navigation rail with 9 sections: Dash
 
 ## Dashboard
 
-Shows live progressive disk usage rings (`Free`/`Total`, `% Used`, category counters), system info, cleanup statistics, and recent operations. Press `⌘Y` to open the full cleanup history. This is the default landing page.
+Shows live progressive disk usage rings (`Free`/`Total`, `% Used`, category counters), system info, cleanup statistics, and recent operations (`CleanupCardView` with category-colored icons, relative timestamps, proportional freed-space bars, deletion-mode chips, and click-to-history navigation). Press `⌘Y` to open the full cleanup history. This is the default landing page.
+
+## Scan Performance
+
+On first launch, MacOSCleaner selects `Economy` or `Power` mode under **Settings → Cleanup → Scan Performance** based on your Mac's CPU and memory. When `Economy` is auto-selected, a one-time banner appears on your first visit to Cleanup, Disk Space, Duplicates, or Uninstaller with a link to **Open Settings**. Both modes produce identical scan results; only CPU priority and parallelism differ.
 
 ## Smart Cleanup
 
 1. Go to **Cleanup** in the navigation bar
 2. Base cleanup (system cache, app logs, browser cache) is ready to run
-3. Toggle additional options you want (`.DS_Store`, Maven, Go cache, `.dart_tool` projects, iCloud Documents, Voice Memos, GarageBand/Logic, iMovie/Final Cut, Sleep Image, Font Cache)
-4. Click **Start Scan** for an extended scan of all categories
+3. Toggle additional options you want (`.DS_Store`, Time Machine Snapshots, GarageBand/Logic, iMovie/Final Cut)
+4. Click **Start Scan** for an extended scan of all 41 categories
 5. Review results — each category shows a risk badge (Safe, Moderate, Dangerous, Protected)
 6. Select items to remove (risky and personal-content groups start unselected)
-7. Click **Clean Now** (if Font Cache or other restart-sensitive items were cleaned, a post-cleanup restart card is shown)
+7. Click **Clean Now** (a post-cleanup restart recommendation card is shown when recommended)
 
 ## Disk Space Analyzer
 

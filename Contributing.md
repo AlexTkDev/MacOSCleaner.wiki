@@ -31,7 +31,7 @@ The repository includes a unit test target (`MacOSCleanerTests`). Run it with `â
 
 ## Localization
 
-Translations live in `Resources/` (`.lproj` / `Localizable.strings`). A localization completeness test guards against missing keys. Add or fix strings in your language; a PR with a completed locale is always welcome.
+Translations live in `Resources/` (`.lproj` / `Localizable.strings`). `LocalizationCompletenessTests` guards against both missing keys and duplicate keys across all 14 languages. Add or fix strings in your language; a PR with a completed locale is always welcome.
 
 ## License & CLA
 

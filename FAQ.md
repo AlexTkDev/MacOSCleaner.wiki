@@ -71,7 +71,7 @@ Model weights downloaded by tools like Ollama or LM Studio are your personal dat
 
 ## Where does the app get its data about apps?
 
-From a bundled catalog (2,427 path definitions for 305 apps and 105 toolchains) plus live filesystem evidence. See [[Architecture]].
+From a bundled catalog (2,422 path definitions for 305 apps and 105 toolchains) plus live filesystem evidence. See [[Architecture]].
 
 ## Why do some network processes show `EPERM` in Privacy Inspector?
 
@@ -99,7 +99,19 @@ Smart Cleanup never auto-targets `/Volumes` roots. However, Disk Space Analyzer,
 
 ## Why does the app recommend restarting after some cleanups or uninstalls?
 
-Resetting the Font Cache or removing system daemons, `.kext`/`.systemextension` bundles, privileged helpers, or hardware plug-ins requires macOS to reload system caches or kernel/system state. MacOSCleaner shows a restart recommendation (or **Restart Required** for Font Cache) wired to the standard `loginwindow` restart dialog.
+Background macOS daemons can keep open handles to deleted cache files in memory, or system components (daemons, `.kext`/`.systemextension` bundles, privileged helpers, hardware plug-ins) removed by the Uninstaller may stay loaded until reboot. MacOSCleaner shows a restart recommendation card or banner wired to the standard `loginwindow` restart dialog so APFS blocks are freed and system state reloads cleanly.
+
+## What are Economy and Power scan modes?
+
+In **Settings → Cleanup → Scan Performance**, `Economy` uses `.utility` QoS with 1–2 parallel categories to keep macOS and other apps responsive, while `Power` uses `.userInitiated` QoS and up to 8 parallel categories. Both scan the same categories and apply the same safety rules. Macs with ≤ 4 P-cores, ≤ 8 GB RAM, VMs without performance levels, or Intel CPUs default to `Economy`; `Power` automatically steps down to `Economy` in Low Power Mode or under serious/critical thermal pressure. Because scanning speed is gated by disk and filesystem I/O, `Power` provides only modest speedups on base Apple Silicon or Intel Macs while noticeably raising CPU load.
+
+## Why does an item show "Size unknown" in Smart Cleanup?
+
+If directory size measurement times out under heavy disk load, MacOSCleaner invalidates the path cache and retries once at `2×` timeout. If the second attempt also times out, the entry remains visible in the preview marked **Size unknown** (deselected by default) instead of being silently dropped. If you explicitly select it and run cleanup, it is removed within the timeout and logged as `removed (size unknown)`.
+
+## Why was Font Cache cleanup removed?
+
+The `atsutil` Font Cache cleanup category was removed in v3.1.0 to avoid corrupting font and icon rendering. MacOSCleaner now blocks macOS font and icon caches (`com.apple.fontd`, `com.apple.fontregistry`, `com.apple.ats`, `com.apple.iconservices`, `com.apple.iconservices.store`) and `/Library/Fonts` / `~/Library/Fonts` during both scan and cleanup.
 
 ## Where do I see what was cleaned?
 

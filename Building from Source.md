@@ -33,7 +33,7 @@ Regenerate the project after changing `project.yml`; the build script runs autom
 
 ## Tests
 
-The repository includes a unit test target (`MacOSCleanerTests`) covering cleanup, safety, process policy, trash, localization completeness, and more. Run tests with `⌘U` in Xcode.
+The repository includes a unit test target (`MacOSCleanerTests`) covering cleanup, safety, scan resource policies (`ScanResourcePolicyTests`), base M1 hardware emulation (`BaseM1EmulationTests`), process policy, trash, Privacy localization (`PrivacyTests`), and localization completeness with duplicate-key checks (`LocalizationCompletenessTests`). Run tests with `⌘U` in Xcode. For local UI testing on higher-core Macs, launch with `-simulateHardware baseM1` in Debug builds to emulate a base Apple M1 profile.
 
 ## Code Signing
 

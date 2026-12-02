@@ -2,14 +2,14 @@ The Application Uninstaller removes applications along with their related files:
 
 ## How It Works
 
-The uninstaller matches an app against the built-in app catalog (2,427 cataloged remnant paths) and scans the filesystem for residual files using 30 evidence types, including Bundle ID, Team ID, Spotlight metadata, and Launch Services records. Candidate matching uses word-boundary rules to prevent false positives.
+The uninstaller matches an app against the built-in app catalog (2,422 cataloged remnant paths) and scans the filesystem for residual files using 30 evidence types, including Bundle ID, Team ID, Spotlight metadata, and Launch Services records. Candidate matching uses word-boundary rules to prevent false positives.
 
 To keep scanning fast and memory-bounded across large app libraries:
 
-- **Single-pass indexing** — `ResidualScanIndex` takes a single bulk `URLResourceValues` snapshot of standard `~/Library`, `/Library`, Darwin, receipt, Homebrew, and `/tmp` roots with inverted token lookup and a single `pkgutil --pkgs` pass
+- **Single-pass indexing** — `ResidualScanIndex` takes a single bulk `URLResourceValues` snapshot of standard `~/Library`, `/Library`, Darwin (`DarwinUserDirectories` current-user `…/C` and `…/X`), receipt, Homebrew, and `/tmp` roots with inverted token lookup and a single `pkgutil --pkgs` pass; `SafetyManager` keeps root `…/C`/`…/X` and `com.apple.*` entries protected
 - **Bounded caching & icons** — `AppIconCache` renders icons off the main thread at 64/128px (`RenderGate` max 4 concurrent), alongside bounded `PlistContentCache` (512 entries), size caches (4,096 entries), and coalesced `lsregister -dump` parsing
 - **In-process checks & POSIX sizing** — code signatures are verified in-process via `SecStaticCode`, and directory sizes are computed iteratively with POSIX `fstatat` (skipping `SF_DATALESS` iCloud items and protecting against inode cycles)
-- **Bounded concurrency & Spotlight-off resilience** — background deep scans run in bounded task groups (max 4) while preserving user checkbox selections; `SpotlightMetadata` guards `MDItemCreate` against `nil` when indexing is disabled (`mdutil -a -i off`), skips `mdfind` lookups, falls back to `contentAccessDate`, and displays a Spotlight status banner
+- **Policy-bounded concurrency & Spotlight-off resilience** — background deep scans run via `BoundedConcurrency.map` using the active `ScanResourcePolicy` concurrency limit while preserving user checkbox selections; `SpotlightMetadata` guards `MDItemCreate` against `nil` when indexing is disabled (`mdutil -a -i off`), skips `mdfind` lookups, falls back to `contentAccessDate`, and displays a Spotlight status banner
 
 ## Uninstallation Pipeline
 

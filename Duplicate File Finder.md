@@ -17,7 +17,7 @@ A staged pipeline avoids hashing every file in full:
 3. **Header hash** — hash the first 4 KB (SHA-256) of each candidate
 4. **Full hash** — stream the full content (SHA-256, 64 KB chunks) to confirm exact matches
 
-Hashing runs in Swift actors for race-free parallelism.
+Hashing runs in Swift actors for race-free parallelism using the CPU priority and concurrency from **Settings → Cleanup → Scan Performance** (`Economy` or `Power`).
 
 ## Scan Exclusions
 

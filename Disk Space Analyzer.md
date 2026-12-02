@@ -2,7 +2,7 @@ The Disk Space Analyzer shows where disk space is used inside a selected folder.
 
 ## Usage
 
-Scanning runs on demand when you choose a folder and start analysis (switching tabs does not trigger automatic re-scans):
+Scanning runs on demand when you choose a folder and start analysis (switching tabs does not trigger automatic re-scans), using the CPU priority and concurrency from **Settings → Cleanup → Scan Performance** (`Economy` or `Power`). The category filter picker stays pinned above the scrollable file list:
 
 1. Select a folder (Home, Downloads, Documents, Desktop, or any custom folder, including user-selected folders on external volumes)
 2. The analyzer walks the folder (hidden files are skipped) and sorts files by size

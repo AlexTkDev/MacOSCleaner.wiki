@@ -1,4 +1,4 @@
-Cleanup categories group files of the same kind. The app scans 55+ categories in parallel; scan results are grouped by category and shown with a risk badge.
+Cleanup categories group files of the same kind. The app scans 41 categories under the active Scan Performance mode; scan results are grouped by category and shown with a risk badge.
 
 ## Base Cleanup (always available)
 
@@ -11,7 +11,7 @@ Cleanup categories group files of the same kind. The app scans 55+ categories in
 
 **Caches & junk**
 
-- User app caches, App containers, Dotfile caches, Scattered junk, Dynamic cache discovery, Saved Application State, Crash Reporter, iCloud CloudKit Cache, Shared File Lists, Internet Plugins, DNS Cache, Font Cache, Time Machine Snapshots (thinning)
+- User app caches, App containers, Dotfile caches, Scattered junk, Dynamic cache discovery, Saved Application State, Crash Reporter, iCloud CloudKit Cache, Shared File Lists, Internet Plugins, DNS Cache, Time Machine Snapshots (thinning)
 
 **Developer**
 
@@ -53,4 +53,4 @@ Every registered path is classified into a purpose that determines how the app m
 | `shared` | Shared with other apps, never automatic |
 | `user_content` | Personal content, opt-in only |
 
-The registry database (2,427 paths, 305 apps, 105 toolchains) is described in [[Architecture]]. All deletions move items to macOS Trash (`trashItem(at:)`) by default; permanent removal is strictly opt-in.
+The registry database (2,422 paths, 305 apps, 105 toolchains) is described in [[Architecture]]. All deletions move items to macOS Trash (`trashItem(at:)`) by default; permanent removal is strictly opt-in. macOS font and icon caches (`com.apple.fontd`, `com.apple.fontregistry`, `com.apple.ats`, `com.apple.iconservices`, `com.apple.iconservices.store`) and `/Library/Fonts` / `~/Library/Fonts` are blocked during scan and cleanup.

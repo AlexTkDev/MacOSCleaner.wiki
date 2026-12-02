@@ -1,10 +1,10 @@
-Smart Cleanup scans the system for cache files, temporary data, logs, and other removable content. Categories execute in parallel across all available cores.
+Smart Cleanup scans the system for cache files, temporary data, logs, and other removable content. Categories run according to the active Scan Performance mode (`Economy` or `Power`).
 
 ## Scan Database
 
 Cleanup paths come from a two-level database (`engine_paths.json` + `ui_metadata.json`, validated against `catalog_policy.json`) compiled into the app at build time:
 
-- 2,427 path definitions
+- 2,422 path definitions
 - 305 applications
 - 105 CLI toolchains
 
@@ -15,15 +15,32 @@ Paths use tokenized templates (`<CACHES>`, `<APP_SUPPORT>`, `<CONTAINERS>`, etc.
 The Cleanup page has two sections:
 
 - **Base cleanup (default)** — System Cache, App Logs, Browser Cache, and Trash (if enabled in settings). Ready to run without configuration
-- **Extended cleanup** — full scan of all 55+ categories
+- **Extended cleanup** — full scan of all 41 categories
+
+## Scan Performance
+
+Configured in **Settings → Cleanup → Scan Performance** and shared across Cleanup, Uninstaller, Disk Space Analyzer, Duplicate File Finder, and Dashboard. Both modes scan the same categories, depth, and safety rules; only CPU priority and parallelism change:
+
+| Mode | QoS Priority | Parallel Categories | Behavior |
+|---|---|---|---|
+| `Economy` | `.utility` | 1–2 (`min(2, max(1, pCores / 2))`) | Keeps macOS and other apps responsive during scans |
+| `Power` | `.userInitiated` | Up to 8 (`min(8, max(2, pCores))`) | Steps down to `Economy` in Low Power Mode or when `thermalState >= .serious` |
+
+On first launch, MacOSCleaner detects CPU architecture, P-core/E-core levels, and physical RAM via `sysctlbyname`, selecting `Economy` on Macs with ≤ 4 P-cores, ≤ 8 GB RAM, VMs without performance levels, or Intel CPUs, and `Power` on higher-core Apple Silicon Macs. When `Economy` is auto-selected, a one-time banner (`ResourceModeBannerView`) appears on first visit to Cleanup, Uninstaller, Disk Space Analyzer, or Duplicate File Finder (not Dashboard, and deferred while Full Disk Access or Update sheets are open) with an **Open Settings** button.
+
+Settings displays a **Recommended for your Mac** badge, a warning when `Power` is selected on `Economy`-recommended hardware, and an **Important notes** block:
+
+- Scanning speed is limited by disk and filesystem I/O, so on base Apple Silicon or Intel Macs `Power` speeds up scans only slightly while noticeably increasing load.
+- Without Full Disk Access, protected locations cannot be scanned in any mode.
+- Changing the mode during an active scan takes effect on the next scan.
 
 ## Scan Process
 
 1. **Idle** — choose additional options and optional categories to include
-2. **Scanning** — categories are scanned simultaneously (`xcode-select -p` and `simctl` availability are checked beforehand so Macs without Xcode do not get spurious Command Line Tools install popups). Progress shows step count and current task; `WorkspaceStore` preserves scan results across tab switches
-3. **Preview** — results grouped by category. Each item shows size, risk level, and modification date (`Review manually` entries in Dynamic Cache Discovery are deduplicated)
-4. **Execute** — selected items are moved to macOS Trash (`trashItem(at:)`) by default for recoverable deletion; permanent removal (`removeItem(at:)`) is strictly opt-in (via Settings → Cleanup). Trash is emptied at the end of the operation only when enabled
-5. **Complete** — summary of freed space (including APFS reclaimable space delta), cleaned items, skipped paths, a partial-cleanup reason when some items could not be removed, and a post-cleanup system restart card when recommended (escalating to **Restart Required** after Font Cache resets via the standard `loginwindow` restart dialog)
+2. **Scanning** — categories scan under the active `ScanResourcePolicy` (`xcode-select -p` and `simctl` availability are checked beforehand so Macs without Xcode do not get spurious Command Line Tools install popups). Timed-out categories retry once sequentially at `2×` timeout; directory sizing clears the path cache and retries once at `2×` timeout before marking entries **Size unknown** (`isSizeUnknown`, unselected by default) instead of silently dropping them. Progress shows step count and current task; `WorkspaceStore` preserves scan results across tab switches
+3. **Preview** — results grouped by category. Each item shows size (or **Size unknown**), risk level, and modification date (`Review manually` entries in Dynamic Cache Discovery are deduplicated; non-deletable review items do not inflate parent group sizes or alter parent risk ratings)
+4. **Execute** — selected items (including explicitly selected size-unknown paths and review targets, which clean within timeout and log `removed (size unknown)`) are moved to macOS Trash (`trashItem(at:)`) by default for recoverable deletion; permanent removal (`removeItem(at:)`) is strictly opt-in (via Settings → Cleanup). Unselected `~/Library/Caches` entries are skipped before sizing. Cancelling mid-run preserves completed categories, already-freed bytes (`freedBytesTally`), and accurate `.trash` vs `.permanent` transaction records. Trash is emptied at the end of the operation only when enabled
+5. **Complete** — summary of freed space (including APFS reclaimable space delta after permanent deletions), cleaned items, skipped paths, a partial-cleanup reason when some items could not be removed, and a post-cleanup system restart card when recommended via the standard `loginwindow` restart dialog
 
 ## Risk Levels
 
@@ -44,7 +61,6 @@ Toggle these before scanning:
 
 - `.DS_Store` files
 - Time Machine Snapshots (thinning)
-- Font Cache (guarded: requires confirmation, system restart to take effect)
 - GarageBand / Logic Pro
 - iMovie / Final Cut Pro
 
@@ -71,7 +87,7 @@ Every path in the database is classified:
 
 ## Safety
 
-All cleanup operations go through `SafetyManager`, which enforces strict allowed roots and blocks `/System`, `/usr`, `/bin`, `~/.ssh`, IDE settings, `/Volumes` roots, and other critical paths. Browser cleanup is limited to exact cache templates per bundle ID so profiles and extensions stay deselected. Symlinks are validated immediately before deletion. Files are trashed, not permanently deleted; `~/.Trash` itself is never deleted.
+All cleanup operations go through `SafetyManager`, which enforces strict allowed roots and blocks `/System`, `/usr`, `/bin`, `~/.ssh`, IDE settings, `/Volumes` roots, and other critical paths. `SafetyManager.isProtectedFontOrIconPath` blocks macOS font/icon caches (`com.apple.fontd`, `com.apple.fontregistry`, `com.apple.ats`, `com.apple.iconservices`, `com.apple.iconservices.store`) and `/Library/Fonts` / `~/Library/Fonts` during scan and cleanup, and per-user Darwin `…/C` and `…/X` directories are blocked during cleanup. Browser cleanup is limited to exact cache templates per bundle ID so profiles and extensions stay deselected. Symlinks are validated immediately before deletion. Files are trashed, not permanently deleted; `~/.Trash` itself is never deleted.
 
 ## Debug Mode
 

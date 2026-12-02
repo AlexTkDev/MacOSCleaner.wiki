@@ -2,10 +2,10 @@
 
 ```
 MacOSCleaner/
-├── App/                 App lifecycle, RootView, NavigationRailView, WorkspaceStore
+├── App/                 App lifecycle, RootView, NavigationRailView, WorkspaceStore, ResourceModeBannerView
 ├── Features/            Feature modules (one per capability)
 ├── Domains/             Domain logic (cleanup engine, process management, startup services)
-├── Infrastructure/      SafetyManager, TrashManager, CommandRunner, AppIconCache, CrashSignalHandler, SpotlightMetadata, scanners, caches
+├── Infrastructure/      SafetyManager, TrashManager, CommandRunner, UserShellEnvironment, ScanResourcePolicy, BoundedConcurrency, DarwinUserDirectories, ScanActivity, AppIconCache, CrashSignalHandler, SpotlightMetadata, scanners, caches
 ├── Models/              Shared data models and navigation definitions
 ├── SharedViews/         Reusable UI components (WorkspaceHeaderBar, GlassPillPicker, CompactSearchField, CachedFileIconView, ScanStatusPill)
 ├── Resources/           Localized strings (14 languages), catalog data
@@ -17,16 +17,16 @@ MacOSCleaner/
 
 Each feature is a self-contained module:
 
-- `Dashboard` — live progressive `DiskRingsChartView` (`Free`/`Total`, `% Used`, category counters, orbital ring sweeps), system info, cleanup history card and History window (`⌘Y`)
-- `Cleanup` — scan UI (base + extended), cleanup execution, post-cleanup system restart recommendations, adaptive debug log panel
-- `DiskAnalyzer` — on-demand folder scanning with breadcrumb navigation, honest APFS sizing, external volume support, Quick Look preview, search
+- `Dashboard` — live progressive `DiskRingsChartView` (`Free`/`Total`, `% Used`, category counters, 30 FPS orbital ring sweeps with Reduce Motion support, category updates capped at ~4–5 Hz / 220 ms), startup auto-scan waiting for the first Dashboard update, system info, refreshed `CleanupCardView` (category-colored icons, relative timestamps, proportional freed-space bars, trigger and deletion-mode chips `Trash` / `Permanent` / `Mixed`, cleanup count badge, empty-state hint, click-to-history navigation), and History window (`⌘Y`)
+- `Cleanup` — scan UI (base + extended), `CleanupEventBatcher` (120 ms off-main batches + synchronous `drain()`), `O(1)` path-set deduplication in `CleanupItemManager`, single adaptive 30 FPS `AnimatedScanView`, timeout retries (`2×` timeout) and `isSizeUnknown` fallback, `freedBytesTally` cancellation accounting, post-cleanup system restart recommendations, adaptive debug log panel
+- `DiskAnalyzer` — on-demand folder scanning with breadcrumb navigation, pinned category filter picker, honest APFS sizing, external volume support, Quick Look preview, search
 - `Duplicates` — duplicate detection with master-detail review UI, dataless iCloud skip protection, and high-resolution photo previews
-- `Uninstaller` — `UninstallerViewModel`, `ResidualScanIndex` single-pass indexing, in-process `SecStaticCode` (`CodesignCache`), bounded `PlistContentCache` / `DirectorySizeCache` / `LSRegisterCache`, `DeletionPolicy`, Dock tile cleanup (`DockTileManager`), inline TCC chips, `OrphanScanner` with Homebrew/MacPorts/Nix and SDK guards, post-uninstall leftovers sheet, helper-app collapsing, restart banner for system components
-- `Privacy` — TCC permissions (`TCCService`), on-demand network socket snapshots (`NetworkSnapshotService`), browser extensions (`BrowserExtensionScanner`)
+- `Uninstaller` — `UninstallerViewModel`, `ResidualScanIndex` single-pass indexing, `BoundedConcurrency.map` driven by `ScanResourcePolicy`, in-process `SecStaticCode` (`CodesignCache`), bounded `PlistContentCache` / `DirectorySizeCache` / `LSRegisterCache`, `DeletionPolicy`, Dock tile cleanup (`DockTileManager`), inline TCC chips, `OrphanScanner` with Homebrew/MacPorts/Nix and SDK guards, post-uninstall leftovers sheet, helper-app collapsing, restart banner for system components
+- `Privacy` — TCC permissions (`TCCService`, `TCCDatabaseStatus`), on-demand network socket snapshots (`NetworkSnapshotService`) with pinned filter picker, browser extensions (`BrowserExtensionScanner`), render-time localization via `PrivacyNotice`
 - `Updates` — in-app update notification sheet, update prompt controller
 - `Processes` — process list and control
 - `StartupServices` — LaunchAgents, LaunchDaemons, and BTM Login Items (`sfltool dumpbtm`), `SecStaticCode` verification, service deletion
-- `Settings` — modular settings UI including `AppleIntelligenceStorageReader`
+- `Settings` — modular settings UI including **Scan Performance** (`ScanResourceMode`, `HardwareProfile`, `SystemPowerState`) and `AppleIntelligenceStorageReader`
 - `AppIntents` — Siri/Shortcuts integration (`IntentCleanupRunner`)
 - `Permissions` — Full Disk Access guidance and prompts
 
@@ -35,13 +35,13 @@ Each feature is a self-contained module:
 - **Cleanup** — `CleanupEngine` (per-category logic), `CleanupCoordinator` (orchestration, app soft-quit, review-only leaf selection), `DuplicateFinderEngine`, `TimeMachineScanner`, `SystemMaintenanceService` (Spotlight reindex), `TransactionJournal`, registry types
 - **ProcessManagement** — `ProcessManager`, `AppQuitter` (3-second graceful quit, then force-terminate), `ProcessSafetyPolicy` (protected process blocklist)
 - **StartupServices** — `LaunchServiceManager`, `LaunchdControl` (bootout/disable)
-- **Infrastructure** — `SafetyManager` (path protection with strict allowed roots and external-volume rules blocking volume roots, Time Machine backups, `.Spotlight-V100`, `.Trashes`), `TrashManager` (`trashItem(at:)` default, opt-in `removeItem(at:)`), `AppIconCache` (off-main `RenderGate` max 4 concurrent, 64/128px downsampling, 512 entries / 32 MB cap), `FileManager+Size` (iterative POSIX `fstatat` sizing with `SF_DATALESS` skipping and inode cycle protection), `SpotlightMetadata` (nil-safe `MDItemCreate` wrapper with `contentAccessDate` fallback), `CrashSignalHandler` (async-signal-safe `SIGABRT`/`SIGSEGV`/`SIGBUS` handling), `PosixScanner`, `ProjectArtifactRules`, `ZipCentralDirectoryInspector`, `CommandRunner`, `UpdateChecker`, `PermissionsManager`
+- **Infrastructure** — `ScanResourcePolicy` & `ScanResourcePolicyCenter` (`@TaskLocal ScanResourcePolicy.active`, `HardwareProfile` via `sysctlbyname`, `SystemPowerState` Low Power / thermal step-down), `BoundedConcurrency`, `ScanActivity`, `BlockingIO` (dedicated concurrent `DispatchQueue` honoring `DispatchQoS` with `CancellationFlag`), `SafetyManager` (`isProtectedFontOrIconPath`, strict allowed roots, and external-volume rules blocking volume roots, Time Machine backups, `.Spotlight-V100`, `.Trashes`), `DarwinUserDirectories` (per-user `…/C`, `…/T`, `…/X` resolution and protection), `TrashManager` (`trashItem(at:)` default and opt-in `removeItem(at:)` off `@MainActor`), `UserShellEnvironment` (single-flight login-shell `PATH` probe with 3s timeout, 60s fallback retry, `/usr/bin/env` execution, `fish`/`nushell` `-l -c` + `ShellQuoting`), `CommandCache` (caches found tools only), `LiquidGlass+Compatibility` (`rowButtonStyle()`, `GlassPillPicker(surface: .content)`), `AppIconCache` (off-main `RenderGate` max 4 concurrent, 64/128px downsampling, 512 entries / 32 MB cap), `FileManager+Size` (iterative POSIX `fstatat` sizing with `SF_DATALESS` skipping and inode cycle protection), `SpotlightMetadata` (nil-safe `MDItemCreate` wrapper with `contentAccessDate` fallback), `CrashSignalHandler` (async-signal-safe `SIGABRT`/`SIGSEGV`/`SIGBUS` handling), `PosixScanner`, `ProjectArtifactRules`, `ZipCentralDirectoryInspector`, `CommandRunner`, `UpdateChecker`, `PermissionsManager`
 
 ## Path Registry
 
 The cleanup and uninstaller databases are a private catalog (not committed to the public repository):
 
-- `engine_paths.json` — 2,427 path definitions for 305 apps and 105 toolchains, version 3.0 format
+- `engine_paths.json` — 2,422 path definitions for 305 apps and 105 toolchains, version 3.0 format
 - `ui_metadata.json` — display names, icons, difficulty ratings
 - `catalog_policy.json` — policy file validated at build time; required together with the other two files
 
@@ -90,11 +90,11 @@ The `AppIntents` feature declares five intents exposed to Siri/Shortcuts/Automat
 
 ## Root View
 
-The app uses a compact `48pt` Liquid Glass navigation rail (`NavigationRailView` inside `GlassEffectContainer`): Dashboard, Cleanup, Disk Space, Duplicates, Uninstaller, Processes, Startup Services, Privacy, Settings — mapped to `⌘1`–`⌘9`. Long-lived `WorkspaceStore` anchors feature view models in `RootView` so tab switches and language reloads preserve cached scan results without re-scanning.
+The app uses a compact `48pt` Liquid Glass navigation rail (`NavigationRailView` inside `GlassEffectContainer`): Dashboard, Cleanup, Disk Space, Duplicates, Uninstaller, Processes, Startup Services, Privacy, Settings — mapped to `⌘1`–`⌘9`. On feature views (Privacy, Startup Services, Cleanup, Uninstaller, Dashboard, Disk Analyzer), `GlassEffectContainer` is scoped strictly to pinned headers and footers while scrollable lists live outside so glass controls clip cleanly during scrolling on macOS 27.2.1+. Long-lived `WorkspaceStore` anchors feature view models in `RootView` so tab switches and language reloads preserve cached scan results without re-scanning, and `RootView` coordinates display of the one-time `ResourceModeBannerView` when `Economy` is auto-selected.
 
 ## Threading & Swift 6
 
-Domain logic uses Swift actors (`CleanupCoordinator`, `DuplicateFinderEngine`, services). The project is built with Swift 6 language mode and strict concurrency checking (`SWIFT_STRICT_CONCURRENCY: complete`).
+Domain logic uses Swift actors (`CleanupCoordinator`, `DuplicateFinderEngine`, services). Root scan workers launch via `Task.detached` with the active `ScanResourcePolicy` priority rather than inheriting `@MainActor` `.userInitiated` QoS, engine events batch off `@MainActor` via `CleanupEventBatcher`, and blocking filesystem traversals plus Trash operations run on the dedicated `BlockingIO` `DispatchQueue` off Swift Concurrency's cooperative pool. The project is built with Swift 6 language mode and strict concurrency checking (`SWIFT_STRICT_CONCURRENCY: complete`).
 
 ## Build System
 

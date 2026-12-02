@@ -1,8 +1,8 @@
-Features in MacOSCleaner v3.0.1.
+Features in MacOSCleaner v3.1.0.
 
 ## Smart Cleanup
 
-Scans 55+ categories in parallel using a database of 2,427 path definitions covering 305 apps and 105 CLI toolchains. Covers base cleanup (system caches, app logs, browser caches using exact cache templates per bundle ID so profiles and extensions stay deselected), aged project-local build artifacts (verified by sibling project markers), forgotten installer images (`.dmg`, `.pkg`, `.iso`, and `.zip` central-directory inspection without mounting), local AI models (Claude Code, Ollama, MLX, Hugging Face, WhisperKit), and safe Time Machine snapshot thinning (`thinlocalsnapshots`). Checks `xcode-select -p` and `simctl` availability before invoking `xcrun` to avoid spurious Xcode CLT prompts. Includes review-only categories deselected by default, guarded Font Cache reset with confirmation, post-cleanup system restart recommendations (escalating to **Restart Required** after Font Cache reset via the `loginwindow` restart dialog), APFS reclaimable space delta, adaptive debug log panel, and a cleanup history window (`⌘Y`). See [[Smart Cleanup]].
+Scans 41 categories using a database of 2,422 path definitions covering 305 apps and 105 CLI toolchains, governed by app-wide **Scan Performance** modes (`Economy` and `Power`) with automatic hardware selection and Low Power/thermal step-down. Covers base cleanup (system caches, app logs, browser caches using exact cache templates per bundle ID so profiles and extensions stay deselected), aged project-local build artifacts (verified by sibling project markers), forgotten installer images (`.dmg`, `.pkg`, `.iso`, and `.zip` central-directory inspection without mounting), local AI models (Claude Code, Ollama, MLX, Hugging Face, WhisperKit), and safe Time Machine snapshot thinning (`thinlocalsnapshots`). Checks `xcode-select -p` and `simctl` availability before invoking `xcrun` to avoid spurious Xcode CLT prompts. Includes review-only categories deselected by default, timeout retries (`2×` timeout) with **Size unknown** (`isSizeUnknown`) fallback instead of silent drops, `SafetyManager` protection for macOS font/icon caches and per-user Darwin directories, accurate cancellation logging, post-cleanup system restart recommendations via the `loginwindow` restart dialog, APFS reclaimable space delta after permanent deletions, adaptive debug log panel, and a cleanup history window (`⌘Y`). See [[Smart Cleanup]].
 
 ## Duplicate File Finder
 
@@ -14,11 +14,11 @@ On-demand folder drill-down with breadcrumb navigation, honest APFS allocated bl
 
 ## Application Uninstaller
 
-Forensic residual detection across 30 evidence types (Bundle ID, Team ID, Spotlight metadata, Launch Services) and 2,427 cataloged remnant paths, including `/Applications`, `~/Applications`, writable external `/Volumes/.../Applications`, and symlinked `.app` bundles. Uses a single-pass indexed deep scan (`ResidualScanIndex`), in-process `SecStaticCode` signature checks, lazy off-main `AppIconCache`, iterative POSIX `fstatat` directory sizing, and Spotlight-off resilience (`SpotlightMetadata`). 3-stage pipeline: soft quit → `launchd` helper bootout → file trashing, with a restart recommendation banner when removing system daemons, `.kext`/`.systemextension` bundles, privileged helpers, or hardware plug-ins. Automatic Dock icon cleanup (`com.apple.dock`) with multi-version protection, inline TCC privacy permission chips on app cards, word-boundary matching, Intel-only app badges, browser profile/extension preservation, and standalone orphaned residuals cleanup with Homebrew/MacPorts/Nix protection and privilege escalation fallback. See [[Application Uninstaller]].
+Forensic residual detection across 30 evidence types (Bundle ID, Team ID, Spotlight metadata, Launch Services) and 2,422 cataloged remnant paths, including `/Applications`, `~/Applications`, writable external `/Volumes/.../Applications`, and symlinked `.app` bundles. Uses a single-pass indexed deep scan (`ResidualScanIndex`), `ScanResourcePolicy`-bounded concurrency, in-process `SecStaticCode` signature checks, lazy off-main `AppIconCache`, iterative POSIX `fstatat` directory sizing, and Spotlight-off resilience (`SpotlightMetadata`). 3-stage pipeline: soft quit → `launchd` helper bootout → file trashing, with a restart recommendation banner when removing system daemons, `.kext`/`.systemextension` bundles, privileged helpers, or hardware plug-ins. Automatic Dock icon cleanup (`com.apple.dock`) with multi-version protection, inline TCC privacy permission chips on app cards, word-boundary matching, Intel-only app badges, browser profile/extension preservation, and standalone orphaned residuals cleanup with Homebrew/MacPorts/Nix protection and privilege escalation fallback. See [[Application Uninstaller]].
 
 ## Privacy Inspector
 
-Audits user and system TCC permissions (read-only SQLite URI `?mode=ro&immutable=1`) with verified user-permission reset via `tccutil reset`, captures on-demand active socket snapshots via `libproc` (`proc_pidfdinfo`) for current-UID processes alongside static `Info.plist` network indicators, and lists Safari, Chrome, Edge, Brave, Arc, and Firefox extensions with localized name resolution and permission risk classification. See [[Privacy Inspector]].
+Audits user and system TCC permissions (read-only SQLite URI `?mode=ro&immutable=1`) with verified user-permission reset via `tccutil reset`, captures on-demand active socket snapshots via `libproc` (`proc_pidfdinfo`) for current-UID processes alongside static `Info.plist` network indicators with a pinned filter picker, and lists Safari, Chrome, Edge, Brave, Arc, and Firefox extensions with localized name resolution, render-time banner/status localization (`PrivacyNotice`), and permission risk classification. See [[Privacy Inspector]].
 
 ## Siri & Automation
 
@@ -47,7 +47,7 @@ Spotlight reindex requests administrator authorization.
 
 ## Dashboard
 
-Shows live progressive disk usage activity rings (`DiskRingsChartView` with `Free`/`Total` capacity, `% Used`, category progress counters, and orbital ring sweeps during scans; 0% animation CPU when idle or with Reduce Motion), system info (model, OS, CPU, RAM), cleanup history, and statistics. Long-lived `WorkspaceStore` preserves scan results across tab switches and language reloads. Recent operations summary with a dedicated History window (⌘Y).
+Shows live progressive disk usage activity rings (`DiskRingsChartView` with `Free`/`Total` capacity, `% Used`, category progress counters, and 30 FPS orbital ring sweeps during scans; 0% animation CPU when idle or with Reduce Motion), system info (model, OS, CPU, RAM), cleanup history, and statistics. Startup auto-scan waits for the initial Dashboard update before starting. Long-lived `WorkspaceStore` preserves scan results across tab switches and language reloads. Recent operations appear in `CleanupCardView` with category-colored icons, relative timestamps, proportional freed-space bars, trigger and deletion-mode chips (`Trash` / `Permanent` / `Mixed`), a cleanup count badge, and click-to-history navigation (`⌘Y`).
 
 ## Localization
 
@@ -58,7 +58,7 @@ The UI is fully translated into 14 languages: English, Русский, Укра�
 Modular sidebar with search:
 
 - **General** — theme, language, auto-scan, notifications, Full Disk Access
-- **Cleanup** — scan mode, Trash behavior, project build artifacts age threshold
+- **Cleanup** — Scan Performance (`Economy` / `Power` with hardware recommendation badge and important notes), scan mode, Trash behavior, project build artifacts age threshold
 - **Automation** — Siri, Shortcuts/Automator, custom Siri command toggles, Apple Intelligence toggle with model readiness status and storage overview
 - **Processes** — refresh interval, sort option
 - **Advanced** — related app files, Debug Mode, System Vendors
