@@ -38,7 +38,7 @@ Scanning never terminates running applications or modifies files. When cleanup m
 
 Nothing is deleted without explicit user action:
 
-- Risky categories are pre-unselected; personal-content categories (orphaned remnants, old backups, AI model stores, installer packages, large files, project build artifacts) never run as a whole — only explicitly selected items are moved to Trash
+- Risky categories are pre-unselected; review-only categories (`Old Backups`, `iOS Backups`, `AI Models & LLM Data`, `Installer Packages`, `Large files`, `Project Build Artifacts`) never run as a whole — only explicitly selected items are moved to Trash
 - Uninstall requires confirmation of the file list
 - Process termination, service load/unload, and service deletion require confirmation
 - Admin password is requested when elevated paths are involved

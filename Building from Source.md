@@ -37,4 +37,4 @@ The repository includes a unit test target (`MacOSCleanerTests`) covering cleanu
 
 ## Code Signing
 
-The app is signed with a development certificate for local builds; production builds use a Developer ID certificate and notarization. Adjust the signing configuration in `project.yml` for your own distribution.
+`project.yml` uses `CODE_SIGN_STYLE: Automatic` with an empty `DEVELOPMENT_TEAM`; official builds published on GitHub Releases are ad-hoc signed. Set `DEVELOPMENT_TEAM` and your signing configuration in `project.yml` if you distribute signed builds yourself.

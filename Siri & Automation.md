@@ -22,7 +22,7 @@ Cleans a specific category:
 "Clean files in [MacOSCleaner]"
 ```
 
-Supported categories: App Caches, System Caches, User Logs, Xcode, Browser Caches, Orphaned Remnants, Time Machine Snapshots, Large Files. Parameters: Confirm Deletion, Dry Run Mode.
+Supported categories: App Caches, System Caches, User Logs, Xcode, Browser Caches, Time Machine Snapshots, Large Files. Parameters: Confirm Deletion, Dry Run Mode.
 
 ### Get Storage Status
 

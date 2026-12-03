@@ -1,4 +1,4 @@
-Apple Intelligence provides on-device AI classification and explanations for cleanup candidates, processes, and startup services.
+Apple Intelligence provides on-device AI classification and explanations for cleanup candidates, uninstalled apps and residuals, disk files, running processes, and startup services.
 
 ## How It Works
 
@@ -18,4 +18,4 @@ Inference happens entirely on-device. No data leaves the machine, no network con
 
 ## Enabling
 
-Toggle **AI Suggestions** in Settings → Automation. Verdicts and explanations appear next to scan results in [[Smart Cleanup]], [[Process Manager]], and [[Startup Services]].
+Toggle **AI Suggestions** in Settings → Automation. Verdicts and explanations appear next to items in [[Smart Cleanup]], [[Application Uninstaller]], [[Disk Space Analyzer]], [[Process Manager]], and [[Startup Services]].

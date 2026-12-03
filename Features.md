@@ -34,7 +34,7 @@ Scans LaunchAgents, LaunchDaemons, and BTM Login Items (`sfltool dumpbtm`). Cate
 
 ## Apple Intelligence
 
-On-device AI classification with structured verdicts (safe / caution / danger) and streaming explanations for files, processes, and startup services. Uses `FoundationModels` (requires macOS 26.0+). Fully offline on Apple Silicon. Includes an Apple Intelligence storage overview in Settings → Automation. See [[Apple Intelligence]].
+On-device AI classification with structured verdicts (safe / caution / danger) and streaming explanations for files, apps, processes, and startup services across [[Smart Cleanup]], [[Application Uninstaller]], [[Disk Space Analyzer]], [[Process Manager]], and [[Startup Services]]. Uses `FoundationModels` (requires macOS 26.0+). Fully offline on Apple Silicon. Includes an Apple Intelligence storage overview in Settings → Automation. See [[Apple Intelligence]].
 
 ## System Maintenance
 
@@ -42,8 +42,9 @@ Maintenance utilities in Settings → General:
 
 - **Touch ID for sudo** — detects hardware support and current state; provides the command to enable it in Terminal (macOS 26 SIP blocks in-app modification of `/private/etc/pam.d/sudo_local`)
 - **Rebuild Spotlight Index** — erases and rebuilds the Spotlight store (`mdutil -E -i on /`), useful when search results are missing or stale
+- **Purge Gatekeeper Cache** — clears the Gatekeeper assessment cache (`spctl --purge`) to fix launch errors and stale signatures
 
-Spotlight reindex requests administrator authorization.
+Spotlight reindex and Gatekeeper cache purge request administrator authorization.
 
 ## Dashboard
 
@@ -57,16 +58,16 @@ The UI is fully translated into 14 languages: English, Русский, Укра�
 
 Modular sidebar with search:
 
-- **General** — theme, language, auto-scan, notifications, Full Disk Access
-- **Cleanup** — Scan Performance (`Economy` / `Power` with hardware recommendation badge and important notes), scan mode, Trash behavior, project build artifacts age threshold
-- **Automation** — Siri, Shortcuts/Automator, custom Siri command toggles, Apple Intelligence toggle with model readiness status and storage overview
+- **General** — language, theme, notifications, automatic/manual update checks, Full Disk Access, System Maintenance (Touch ID for `sudo`, Rebuild Spotlight Index, Purge Gatekeeper Cache), Reset Settings
+- **Cleanup** — Scan Performance (`Economy` / `Power` with hardware recommendation badge and important notes), Scan Mode (`Safe` / `Balanced`), Auto-Scan on Startup, Show Associated Files in Uninstaller, Remove from Dock on Uninstall, Trash behavior (`Empty Trash During Cleanup`, `Bypass Trash on Uninstall`), Project Build Artifacts age threshold (`30`–`180` days, default `60`)
+- **Automation** — Siri, Shortcuts/Automator, custom Siri commands, Apple Intelligence toggle with model readiness status and storage overview
 - **Processes** — refresh interval, sort option
-- **Advanced** — related app files, Debug Mode, System Vendors
+- **Advanced** — Debug Mode, Startup Vendors
 - **About** — version, links, donations
 
 ## Keyboard Shortcuts
 
-`⌘1`–`⌘9` switch sections, `⌘Y` opens cleanup history, `⌘,` opens Settings, `⌘C` copies, `⌘F` searches, `⌘R` rescans, `⌘⌫` deletes.
+`⌘1`–`⌘9` switch sections, `⌘Y` opens cleanup history, `⌘,` opens Settings, `⌘F` searches in Privacy, `Space` opens Quick Look in Disk Space Analyzer and Duplicate File Finder.
 
 ## Smart Updates
 

@@ -39,7 +39,7 @@ Settings displays a **Recommended for your Mac** badge, a warning when `Power` i
 1. **Idle** — choose additional options and optional categories to include
 2. **Scanning** — categories scan under the active `ScanResourcePolicy` (`xcode-select -p` and `simctl` availability are checked beforehand so Macs without Xcode do not get spurious Command Line Tools install popups). Timed-out categories retry once sequentially at `2×` timeout; directory sizing clears the path cache and retries once at `2×` timeout before marking entries **Size unknown** (`isSizeUnknown`, unselected by default) instead of silently dropping them. Progress shows step count and current task; `WorkspaceStore` preserves scan results across tab switches
 3. **Preview** — results grouped by category. Each item shows size (or **Size unknown**), risk level, and modification date (`Review manually` entries in Dynamic Cache Discovery are deduplicated; non-deletable review items do not inflate parent group sizes or alter parent risk ratings)
-4. **Execute** — selected items (including explicitly selected size-unknown paths and review targets, which clean within timeout and log `removed (size unknown)`) are moved to macOS Trash (`trashItem(at:)`) by default for recoverable deletion; permanent removal (`removeItem(at:)`) is strictly opt-in (via Settings → Cleanup). Unselected `~/Library/Caches` entries are skipped before sizing. Cancelling mid-run preserves completed categories, already-freed bytes (`freedBytesTally`), and accurate `.trash` vs `.permanent` transaction records. Trash is emptied at the end of the operation only when enabled
+4. **Execute** — selected items (including explicitly selected size-unknown paths and review targets, which clean within timeout and log `removed (size unknown)`) are moved to macOS Trash (`trashItem(at:)`) by default for recoverable deletion; permanent removal (`removeItem(at:)`) is strictly opt-in (via Settings → Cleanup). Direct-command categories (package managers, Docker, iOS Simulators, Time Machine Snapshots, DNS flush) run each tool's native command instead of moving files to Trash. Unselected `~/Library/Caches` entries are skipped before sizing. Cancelling mid-run preserves completed categories, already-freed bytes (`freedBytesTally`), and accurate `.trash` vs `.permanent` transaction records. Trash is emptied at the end of the operation only when enabled
 5. **Complete** — summary of freed space (including APFS reclaimable space delta after permanent deletions), cleaned items, skipped paths, a partial-cleanup reason when some items could not be removed, and a post-cleanup system restart card when recommended via the standard `loginwindow` restart dialog
 
 ## Risk Levels
@@ -53,26 +53,24 @@ Settings displays a **Recommended for your Mac** badge, a warning when `Power` i
 
 ## Selection
 
-Nothing is deleted automatically. Risky and personal-content categories (orphaned remnants, old backups, AI/LLM model stores, installer packages) start unselected and require explicit confirmation. Categories with a purple "DEV" badge are developer-related caches.
+Nothing is deleted automatically. Risky and personal-content categories (`Old Backups`, `iOS Backups`, `AI Models & LLM Data`, `Installer Packages`, `Large files`, `Project Build Artifacts`) plus `Docker` and `iOS Simulators` start unselected and require explicit confirmation. Categories with a purple "DEV" badge are developer-related caches.
 
 ## Additional Options
 
 Toggle these before scanning:
 
 - `.DS_Store` files
-- Time Machine Snapshots (thinning)
-- GarageBand / Logic Pro
-- iMovie / Final Cut Pro
+- Time Machine Snapshots (thinning, requires administrator password)
 
 ## Review-Only Categories
 
-These are deselected by default and need explicit opt-in: iOS backups, Docker data, iOS Simulators, orphaned remnants, old backups, AI/LLM model stores (Claude Code, Ollama, MLX, Hugging Face, WhisperKit), installer packages (`.dmg`, `.pkg`, `.iso`, plus `.zip` central-directory inspection without mounting), and aged project-local build artifacts (verified by sibling project markers).
+These are deselected by default and require explicit item selection: `Old Backups`, `iOS Backups`, `AI Models & LLM Data` (Claude Code, Ollama, MLX, Hugging Face, WhisperKit), `Installer Packages` (`.dmg`, `.pkg`, `.iso`, plus `.zip` central-directory inspection without mounting), `Large files`, and `Project Build Artifacts` (verified by sibling project markers). `Docker` and `iOS Simulators` also start unselected.
 
 ## Cleanup History
 
 Every cleanup is recorded (date, freed bytes, trigger, category). Recent operations appear on the Dashboard; the full History window opens with `⌘Y` and supports search and sorting.
 
-Maven, Go module, and .dart_tool caches are always scanned and cannot be disabled.
+Maven (`~/.m2/repository` in Gradle + Maven) and Go module cache (`GOMODCACHE` in Language caches) are enabled by default in `CleanupOptions`. Flutter/Dart caches are covered by `Flutter / Dart`, and aged project-local build folders by `Project Build Artifacts`.
 
 ## Path Purposes
 

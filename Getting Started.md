@@ -14,7 +14,7 @@ On first launch, MacOSCleaner selects `Economy` or `Power` mode under **Settings
 
 1. Go to **Cleanup** in the navigation bar
 2. Base cleanup (system cache, app logs, browser cache) is ready to run
-3. Toggle additional options you want (`.DS_Store`, Time Machine Snapshots, GarageBand/Logic, iMovie/Final Cut)
+3. Toggle additional options you want (`.DS_Store` files, Time Machine Snapshots)
 4. Click **Start Scan** for an extended scan of all 41 categories
 5. Review results — each category shows a risk badge (Safe, Moderate, Dangerous, Protected)
 6. Select items to remove (risky and personal-content groups start unselected)

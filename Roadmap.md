@@ -3,7 +3,7 @@ The following items are planned for future releases, based on project documentat
 ## Future
 
 - **Treemap Visualization** — replace the dashboard rings chart with a native macOS treemap
-- **Maintenance Scripts** — periodic on-demand system maintenance runner (DNS flush and Spotlight reindex are already available as cleanup categories/utilities)
+- **Maintenance Scripts** — periodic on-demand system maintenance runner (DNS flush, Spotlight reindex, and Gatekeeper cache purge are already available as cleanup categories/utilities)
 - **Custom cleanup path configuration** — user-defined cleanup paths
 - **Snapshot-based rollback UI for uninstaller**
 - **Additional localization contributions**

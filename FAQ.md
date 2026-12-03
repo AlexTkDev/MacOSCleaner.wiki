@@ -51,7 +51,7 @@ When an app is deleted, it often leaves behind preferences, caches, and support 
 
 ## What are project build artifacts?
 
-Build output directories (e.g., Xcode DerivedData project folders, Swift Package Manager `.build`, CocoaPods `Pods/`) that accumulate over time. The cleanup category is opt-in and age-based: artifacts older than a configurable threshold (default 60 days) are eligible for removal. Configure the age in Settings → Cleanup.
+Build output directories (e.g., Xcode DerivedData project folders, Swift Package Manager `.build`, CocoaPods `Pods/`) that accumulate over time. The cleanup category is opt-in and age-based: artifacts older than a configurable threshold (`30`, `60`, `90`, or `180` days; default `60`) are eligible for removal. Configure the age in Settings → Cleanup.
 
 ## Can I use Touch ID for sudo?
 
@@ -63,7 +63,7 @@ System services (owned by macOS) are protected. Third-party services can be load
 
 ## What happens if I block/unblock a process?
 
-Whitelisted processes can never be terminated. Blacklisted processes are marked for quick termination, optionally with auto-kill.
+Whitelisted processes can never be terminated. Blacklisted processes are marked for quick termination.
 
 ## The app says "AI/LLM model stores" is not selected. Why?
 
@@ -123,4 +123,4 @@ Open an issue at [github.com/AlexTkDev/MacOSCleaner/issues](https://github.com/A
 
 ## Is there a paid version?
 
-No. The app is open source under the GPL-3.0 + Commons Clause license. See the [LICENSE](https://github.com/AlexTkDev/MacOSCleaner/blob/main/LICENSE).
+No. The app is source-available under GPLv3 + Commons Clause (non-commercial). See the [LICENSE](https://github.com/AlexTkDev/MacOSCleaner/blob/release/LICENSE).

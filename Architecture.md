@@ -32,7 +32,7 @@ Each feature is a self-contained module:
 
 ## Domains & Infrastructure
 
-- **Cleanup** — `CleanupEngine` (per-category logic), `CleanupCoordinator` (orchestration, app soft-quit, review-only leaf selection), `DuplicateFinderEngine`, `TimeMachineScanner`, `SystemMaintenanceService` (Spotlight reindex), `TransactionJournal`, registry types
+- **Cleanup** — `CleanupEngine` (per-category logic), `CleanupCoordinator` (orchestration, app soft-quit, review-only leaf selection), `DuplicateFinderEngine`, `TimeMachineScanner`, `SystemMaintenanceService` (Touch ID for `sudo` check, Spotlight reindex `mdutil -E -i on /`, Gatekeeper cache purge `spctl --purge`, `loginwindow` restart request), `TransactionJournal`, registry types
 - **ProcessManagement** — `ProcessManager`, `AppQuitter` (3-second graceful quit, then force-terminate), `ProcessSafetyPolicy` (protected process blocklist)
 - **StartupServices** — `LaunchServiceManager`, `LaunchdControl` (bootout/disable)
 - **Infrastructure** — `ScanResourcePolicy` & `ScanResourcePolicyCenter` (`@TaskLocal ScanResourcePolicy.active`, `HardwareProfile` via `sysctlbyname`, `SystemPowerState` Low Power / thermal step-down), `BoundedConcurrency`, `ScanActivity`, `BlockingIO` (dedicated concurrent `DispatchQueue` honoring `DispatchQoS` with `CancellationFlag`), `SafetyManager` (`isProtectedFontOrIconPath`, strict allowed roots, and external-volume rules blocking volume roots, Time Machine backups, `.Spotlight-V100`, `.Trashes`), `DarwinUserDirectories` (per-user `…/C`, `…/T`, `…/X` resolution and protection), `TrashManager` (`trashItem(at:)` default and opt-in `removeItem(at:)` off `@MainActor`), `UserShellEnvironment` (single-flight login-shell `PATH` probe with 3s timeout, 60s fallback retry, `/usr/bin/env` execution, `fish`/`nushell` `-l -c` + `ShellQuoting`), `CommandCache` (caches found tools only), `LiquidGlass+Compatibility` (`rowButtonStyle()`, `GlassPillPicker(surface: .content)`), `AppIconCache` (off-main `RenderGate` max 4 concurrent, 64/128px downsampling, 512 entries / 32 MB cap), `FileManager+Size` (iterative POSIX `fstatat` sizing with `SF_DATALESS` skipping and inode cycle protection), `SpotlightMetadata` (nil-safe `MDItemCreate` wrapper with `contentAccessDate` fallback), `CrashSignalHandler` (async-signal-safe `SIGABRT`/`SIGSEGV`/`SIGBUS` handling), `PosixScanner`, `ProjectArtifactRules`, `ZipCentralDirectoryInspector`, `CommandRunner`, `UpdateChecker`, `PermissionsManager`
@@ -62,10 +62,10 @@ Paths are stored as templates with tokens resolved at runtime:
 | `<SAVED_STATE>` | `~/Library/Saved Application State` |
 | `<HOME>` | `~` |
 | `<USER_LIB>` | `~/Library` |
-| `<USER_CACHE>` | `~/Library/Caches` |
+| `<USER_CACHE>` | `~/.cache` |
 | `<USER_CONFIG>` | `~/.config` |
 | `<USER_LOCAL_SHARE>` | `~/.local/share` |
-| `<VAR_FOLDERS>` | `/var/folders` |
+| `<VAR_FOLDERS>` | `/private/var/folders` |
 | `<SYS_LIB>` | `/Library` |
 | `<SYS_APP_SUPPORT>` | `/Library/Application Support` |
 | `<SYS_LAUNCH_AGENTS>` | `/Library/LaunchAgents` |

@@ -21,7 +21,7 @@ Select a process and use the **Terminate** button to send a termination request,
 
 - **Critical system processes** — `kernel_task`, `launchd`, and other protected processes cannot be terminated
 - **Whitelist** — processes that must never be terminated
-- **Blacklist** — processes marked for quick termination, with an optional auto-kill flag
+- **Blacklist** — processes marked for quick termination
 
 Protected processes show a shield icon and cannot be terminated.
 

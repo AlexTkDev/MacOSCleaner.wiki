@@ -35,6 +35,6 @@ Translations live in `Resources/` (`.lproj` / `Localizable.strings`). `Localizat
 
 ## License & CLA
 
-The project is dual-licensed: **GPL-3.0 + Commons Clause 1.0**. See [LICENSE](https://github.com/AlexTkDev/MacOSCleaner/blob/main/LICENSE).
+The project is dual-licensed: **GPL-3.0 + Commons Clause 1.0**. See [LICENSE](https://github.com/AlexTkDev/MacOSCleaner/blob/release/LICENSE).
 
-Before your contribution can be merged you must sign the Contributor License Agreement ([CLA.md](https://github.com/AlexTkDev/MacOSCleaner/blob/main/CLA.md)). By signing it you agree to grant the project the rights needed to distribute your changes under the project license, and confirm you own the work you contribute.
+Before your contribution can be merged you must sign the Contributor License Agreement ([CLA.md](https://github.com/AlexTkDev/MacOSCleaner/blob/release/CLA.md)). By signing it you agree to grant the project the rights needed to distribute your changes under the project license, and confirm you own the work you contribute.

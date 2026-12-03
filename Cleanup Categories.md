@@ -9,29 +9,27 @@ Cleanup categories group files of the same kind. The app scans 41 categories und
 
 ## Extended Categories
 
-**Caches & junk**
+**Caches & junk (11)**
 
-- User app caches, App containers, Dotfile caches, Scattered junk, Dynamic cache discovery, Saved Application State, Crash Reporter, iCloud CloudKit Cache, Shared File Lists, Internet Plugins, DNS Cache, Time Machine Snapshots (thinning)
+- User app caches, App containers, Dotfile caches, Scattered junk (`.DS_Store`), Dynamic cache discovery, Saved Application State, Crash Reporter, iCloud CloudKit Cache, Shared File Lists, DNS Cache, Time Machine Snapshots (thinning)
 
-**Developer**
+**Developer (12)**
 
-- Xcode, iOS Simulators, Package managers, Gradle + Maven, Flutter / Dart, Android caches, Android SDK, IDE / Electron caches, Old IDE Versions, Language caches, Swift Package Manager Cache, Carthage Cache, Docker, Project Build Artifacts
+- Xcode, iOS Simulators, Package managers, Gradle + Maven, Flutter / Dart, Android caches, Android SDK, IDE / Electron caches, Language caches, Swift Package Manager Cache, Carthage Cache, Docker
 
-**Apps & media**
+**Apps & media (9)**
 
-- Messaging / media, Mail Downloads, Photos Cache, Voice Memos, GarageBand / Logic Pro, iMovie / Final Cut, Garmin / Fitbit, Steam Cache, Microsoft Teams Cache, Adobe Caches, Chrome Extra Caches, Cloud Docs, AssetsV2 / iWork Templates, iOS Backups, Unused Apps
+- Messaging / media, Mail Downloads, Photos Cache, Garmin / Fitbit, Steam Cache, Microsoft Teams Cache, Adobe Caches, Chrome Extra Caches, AssetsV2 / iWork Templates
 
-**System maintenance**
+**Review-only (6)**
 
-- Launch Agents, Launch Daemons, Privileged Helper Tools, Package Receipts
+- Old Backups, iOS Backups, AI Models & LLM Data, Installer Packages, Large files, Project Build Artifacts
 
-**Orphans & personal (review-only)**
-
-- Orphaned remnants, Orphaned files, Old Backups, AI Models & LLM Data, Installer Packages, Large files
+LaunchAgents and LaunchDaemons are managed in [[Startup Services]], and orphaned application residuals are scanned in [[Application Uninstaller]] (Leftovers tab).
 
 ## Review-Only Categories
 
-Review-only categories (Old Backups, AI Models & LLM Data, Installer Packages, Large files, Project Build Artifacts) are shown in the preview but **never wiped as a whole** — only items you explicitly select are moved to Trash. iOS Backups, Docker, and iOS Simulators are deselected by default.
+Review-only categories (Old Backups, iOS Backups, AI Models & LLM Data, Installer Packages, Large files, Project Build Artifacts) are shown in the preview but **never wiped as a whole** — only items you explicitly select are moved to Trash. `Docker` and `iOS Simulators` also start deselected by default. Direct-command categories (`Package managers`, `Docker`, `iOS Simulators`, `Time Machine Snapshots`, `DNS Cache`) run each tool's native command instead of moving files to Trash.
 
 ## Risk Levels
 
