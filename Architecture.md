@@ -5,9 +5,9 @@ MacOSCleaner/
 ├── App/                 App lifecycle, RootView, NavigationRailView, WorkspaceStore, ResourceModeBannerView
 ├── Features/            Feature modules (one per capability)
 ├── Domains/             Domain logic (cleanup engine, process management, startup services)
-├── Infrastructure/      SafetyManager, TrashManager, CommandRunner, UserShellEnvironment, ScanResourcePolicy, BoundedConcurrency, DarwinUserDirectories, ScanActivity, AppIconCache, CrashSignalHandler, SpotlightMetadata, scanners, caches
+├── Infrastructure/      SafetyManager, TrashManager, CommandRunner, UserShellEnvironment, ScanResourcePolicy, BoundedConcurrency, DarwinUserDirectories, FDAAccessMatrix, UserScanExclusions, VirtualizationAppProfile, FolderScanURL, MachTime, ScanActivity, AppIconCache, CrashSignalHandler, SpotlightMetadata, scanners, caches
 ├── Models/              Shared data models and navigation definitions
-├── SharedViews/         Reusable UI components (WorkspaceHeaderBar, GlassPillPicker, CompactSearchField, CachedFileIconView, ScanStatusPill)
+├── SharedViews/         Reusable UI components (WorkspaceHeaderBar, GlassPillPicker, CompactSearchField, CachedFileIconView, ScanStatusPill, FDAAccessBanner, FolderScanIdleViews)
 ├── Resources/           Localized strings (14 languages), catalog data
 ├── project.yml          XcodeGen project definition
 └── scripts/             Build-time tools
@@ -17,31 +17,31 @@ MacOSCleaner/
 
 Each feature is a self-contained module:
 
-- `Dashboard` — live progressive `DiskRingsChartView` (`Free`/`Total`, `% Used`, category counters, 30 FPS orbital ring sweeps with Reduce Motion support, category updates capped at ~4–5 Hz / 220 ms), startup auto-scan waiting for the first Dashboard update, system info, refreshed `CleanupCardView` (category-colored icons, relative timestamps, proportional freed-space bars, trigger and deletion-mode chips `Trash` / `Permanent` / `Mixed`, cleanup count badge, empty-state hint, click-to-history navigation), and History window (`⌘Y`)
-- `Cleanup` — scan UI (base + extended), `CleanupEventBatcher` (120 ms off-main batches + synchronous `drain()`), `O(1)` path-set deduplication in `CleanupItemManager`, single adaptive 30 FPS `AnimatedScanView`, timeout retries (`2×` timeout) and `isSizeUnknown` fallback, `freedBytesTally` cancellation accounting, post-cleanup system restart recommendations, adaptive debug log panel
-- `DiskAnalyzer` — on-demand folder scanning with breadcrumb navigation, pinned category filter picker, honest APFS sizing, external volume support, Quick Look preview, search
-- `Duplicates` — duplicate detection with master-detail review UI, dataless iCloud skip protection, and high-resolution photo previews
-- `Uninstaller` — `UninstallerViewModel`, `ResidualScanIndex` single-pass indexing, `BoundedConcurrency.map` driven by `ScanResourcePolicy`, in-process `SecStaticCode` (`CodesignCache`), bounded `PlistContentCache` / `DirectorySizeCache` / `LSRegisterCache`, `DeletionPolicy`, Dock tile cleanup (`DockTileManager`), inline TCC chips, `OrphanScanner` with Homebrew/MacPorts/Nix and SDK guards, post-uninstall leftovers sheet, helper-app collapsing, restart banner for system components
-- `Privacy` — TCC permissions (`TCCService`, `TCCDatabaseStatus`), on-demand network socket snapshots (`NetworkSnapshotService`) with pinned filter picker, browser extensions (`BrowserExtensionScanner`), render-time localization via `PrivacyNotice`
+- `Dashboard` — live progressive `DiskRingsChartView` (`DiskSpaceMetrics` with Finder-matching `volumeAvailableCapacityForImportantUsage`, `DiskVolumeInfo`, **Used** / **Free** / **Purgeable** / **Available**, `% Used`, category counters, 30 FPS orbital ring sweeps with Reduce Motion support, category updates capped at ~4–5 Hz / 220 ms), startup auto-scan waiting for the first Dashboard update, system info, `CleanupCardView` (category-colored icons, relative timestamps, proportional freed-space bars, deleted share of scope, top two breakdown items, trigger and deletion-mode chips `Trash` / `Permanent` / `Mixed`, cleanup count badge, click-to-history navigation), and History window (`⌘Y`)
+- `Cleanup` — `CleanupIdleView` (Ready to Clean + 4 base cards), scan UI (base + extended), `CleanupEventBatcher` (120 ms off-main batches + synchronous `drain()`), `O(1)` path-set deduplication in `CleanupItemManager`, single adaptive 30 FPS `AnimatedScanView`, timeout retries (`2×` timeout) and `isSizeUnknown` fallback, `freedBytesTally` cancellation accounting, post-cleanup system restart recommendations, adaptive debug log panel
+- `DiskAnalyzer` — `DiskAnalyzerIdleView` (drag-and-drop + Quick Locations), on-demand folder scanning with breadcrumb navigation, pinned category filter picker, honest APFS sizing, immediate nested delete updates and parent recalculation, permission-skip and exclusion reporting, external volume support, Quick Look preview, search
+- `Duplicates` — `DuplicatesIdleView` (drag-and-drop + Quick Locations), `DuplicatePreviewSupport`, duplicate detection with master-detail review UI, `APFSStorageIdentity` (clones/hardlinks), pre-delete re-hashing, dataless iCloud skip protection, and high-resolution photo previews
+- `Uninstaller` — `UninstallerViewModel` (`AppSortOption`, `AppFilterOption`, Reset App Data), `UninstallerChrome`, `ResidualScanIndex` single-pass indexing, `NestedBundleIdentifiers`, `HomebrewCaskCatalog` (offline `cask.jws.json` + Caskroom), `LeftoverReviewClassifier`, `VendorSharedData`, `BoundedConcurrency.map` driven by `ScanResourcePolicy`, in-process `SecStaticCode` (`CodesignCache`), bounded `PlistContentCache` / `DirectorySizeCache` / `LSRegisterCache`, `DeletionPolicy`, Dock tile cleanup (`DockTileManager`), inline TCC chips, `OrphanScanner` (`OrphanGroup`, vendor-hub descent, Homebrew/MacPorts/Nix and SDK guards), bundle-first single-prompt admin removal, post-uninstall leftovers sheet, helper-app collapsing, restart banner for system components
+- `Privacy` — TCC permissions (`TCCService`, `TCCDatabaseStatus`), on-demand network socket snapshots (`NetworkSnapshotService`) with pinned filter picker, browser extensions (`BrowserExtensionScanner.scanAllWithStatus` with `deniedBrowsers`), render-time localization via `PrivacyNotice`
 - `Updates` — in-app update notification sheet, update prompt controller
-- `Processes` — process list and control
-- `StartupServices` — LaunchAgents, LaunchDaemons, and BTM Login Items (`sfltool dumpbtm`), `SecStaticCode` verification, service deletion
-- `Settings` — modular settings UI including **Scan Performance** (`ScanResourceMode`, `HardwareProfile`, `SystemPowerState`) and `AppleIntelligenceStorageReader`
-- `AppIntents` — Siri/Shortcuts integration (`IntentCleanupRunner`)
-- `Permissions` — Full Disk Access guidance and prompts
+- `Processes` — process list and control, conditional **AI & MCP Orphans** filter pill and subprocess tree UI
+- `StartupServices` — LaunchAgents, LaunchDaemons, and BTM Login Items (`sfltool dumpbtm`), `SecStaticCode` verification, service deletion (keeping open regular apps running)
+- `Settings` — modular settings UI including **Scan Performance** (`ScanResourceMode`, `HardwareProfile`, `SystemPowerState`), **Scan Exclusions** (`UserScanExclusions`), `LargeFileSizeThreshold`, `AIProcessIdleThreshold`, redesigned `SettingsAboutView`, and `AppleIntelligenceStorageReader`
+- `AppIntents` — Siri/Shortcuts integration (`IntentCleanupRunner`, `CleanOrphanedAIAgentsIntent`)
+- `Permissions` — `FDAAccessMatrix` (`FDAScope`, `FDAAccessStatus`), drag-and-drop Full Disk Access guidance, **Show in Finder**, and prompts
 
 ## Domains & Infrastructure
 
-- **Cleanup** — `CleanupEngine` (per-category logic), `CleanupCoordinator` (orchestration, app soft-quit, review-only leaf selection), `DuplicateFinderEngine`, `TimeMachineScanner`, `SystemMaintenanceService` (Touch ID for `sudo` check, Spotlight reindex `mdutil -E -i on /`, Gatekeeper cache purge `spctl --purge`, `loginwindow` restart request), `TransactionJournal`, registry types
-- **ProcessManagement** — `ProcessManager`, `AppQuitter` (3-second graceful quit, then force-terminate), `ProcessSafetyPolicy` (protected process blocklist)
-- **StartupServices** — `LaunchServiceManager`, `LaunchdControl` (bootout/disable)
-- **Infrastructure** — `ScanResourcePolicy` & `ScanResourcePolicyCenter` (`@TaskLocal ScanResourcePolicy.active`, `HardwareProfile` via `sysctlbyname`, `SystemPowerState` Low Power / thermal step-down), `BoundedConcurrency`, `ScanActivity`, `BlockingIO` (dedicated concurrent `DispatchQueue` honoring `DispatchQoS` with `CancellationFlag`), `SafetyManager` (`isProtectedFontOrIconPath`, strict allowed roots, and external-volume rules blocking volume roots, Time Machine backups, `.Spotlight-V100`, `.Trashes`), `DarwinUserDirectories` (per-user `…/C`, `…/T`, `…/X` resolution and protection), `TrashManager` (`trashItem(at:)` default and opt-in `removeItem(at:)` off `@MainActor`), `UserShellEnvironment` (single-flight login-shell `PATH` probe with 3s timeout, 60s fallback retry, `/usr/bin/env` execution, `fish`/`nushell` `-l -c` + `ShellQuoting`), `CommandCache` (caches found tools only), `LiquidGlass+Compatibility` (`rowButtonStyle()`, `GlassPillPicker(surface: .content)`), `AppIconCache` (off-main `RenderGate` max 4 concurrent, 64/128px downsampling, 512 entries / 32 MB cap), `FileManager+Size` (iterative POSIX `fstatat` sizing with `SF_DATALESS` skipping and inode cycle protection), `SpotlightMetadata` (nil-safe `MDItemCreate` wrapper with `contentAccessDate` fallback), `CrashSignalHandler` (async-signal-safe `SIGABRT`/`SIGSEGV`/`SIGBUS` handling), `PosixScanner`, `ProjectArtifactRules`, `ZipCentralDirectoryInspector`, `CommandRunner`, `UpdateChecker`, `PermissionsManager`
+- **Cleanup** — `CleanupEngine` (per-category logic), `CleanupCoordinator` (orchestration, app soft-quit, review-only leaf selection), `DuplicateFinderEngine` (`APFSStorageIdentity`, pre-delete re-hash), `TimeMachineScanner`, `SystemMaintenanceService` (Touch ID for `sudo` check, Spotlight reindex `mdutil -E -i on /`, Gatekeeper cache purge `spctl --purge`, `loginwindow` restart request), `TransactionJournal`, registry types
+- **ProcessManagement** — `ProcessManager`, `AppQuitter` (10-second graceful quit, never force-quits), `ProcessSafetyPolicy` (protected process blocklist), `AIProcessModels`, `AIProcessScanner`, `AIProcessTerminator`, `ProcessSignatureRegistry`
+- **StartupServices** — `LaunchServiceManager` (keeps open regular apps running on disable/remove), `LaunchdControl` (bootout/disable, `systemBootoutCommand`, `pkgutilForgetCommand`)
+- **Infrastructure** — `ScanResourcePolicy` & `ScanResourcePolicyCenter` (`@TaskLocal ScanResourcePolicy.active`, `HardwareProfile` via `sysctlbyname`, `SystemPowerState` Low Power / thermal step-down), `BoundedConcurrency`, `ScanActivity`, `BlockingIO` (dedicated concurrent `DispatchQueue` honoring `DispatchQoS` with `CancellationFlag`), `SafetyManager` (`isProtectedFontOrIconPath`, strict allowed roots, and external-volume rules blocking volume roots, Time Machine backups, `.Spotlight-V100`, `.Trashes`), `DarwinUserDirectories` (per-user `…/C`, `…/T`, `…/X` resolution and protection), `FDAAccessMatrix`, `UserScanExclusions`, `VirtualizationAppProfile`, `FolderScanURL`, `MachTime`, `TrashManager` (`trashItem(at:)` default, opt-in `removeItem(at:)` off `@MainActor`, classified `TrashError`), `UserShellEnvironment` (single-flight login-shell `PATH` probe with 3s timeout, 60s fallback retry, `/usr/bin/env` execution, `fish`/`nushell` `-l -c` + `ShellQuoting`), `CommandCache` (caches found tools only), `LiquidGlass+Compatibility` (`rowButtonStyle()`, `GlassPillPicker(surface: .content)`), `AppIconCache` (off-main `RenderGate` max 4 concurrent, 64/128px downsampling, 512 entries / 32 MB cap), `FileManager+Size` (iterative POSIX `fstatat` sizing with `SF_DATALESS` skipping and inode cycle protection), `SpotlightMetadata` (nil-safe `MDItemCreate` wrapper with `contentAccessDate` fallback), `CrashSignalHandler` (async-signal-safe `SIGABRT`/`SIGSEGV`/`SIGBUS` handling), `PosixScanner`, `ProjectArtifactRules`, `ZipCentralDirectoryInspector`, `CommandRunner`, `UpdateChecker`, `PermissionsManager`
 
 ## Path Registry
 
 The cleanup and uninstaller databases are a private catalog (not committed to the public repository):
 
-- `engine_paths.json` — 2,422 path definitions for 305 apps and 105 toolchains, version 3.0 format
+- `engine_paths.json` — 2,640 path definitions for 311 apps and 117 toolchains, version 3.0 format
 - `ui_metadata.json` — display names, icons, difficulty ratings
 - `catalog_policy.json` — policy file validated at build time; required together with the other two files
 
@@ -86,7 +86,7 @@ Paths are stored as templates with tokens resolved at runtime:
 
 ## App Intents
 
-The `AppIntents` feature declares five intents exposed to Siri/Shortcuts/Automator: clean developer caches, clean a category, get storage status, run scheduled cleanup, empty Trash. Mutating intents require system authentication. Each can be toggled in Settings → Automation. See [[Siri & Automation]].
+The `AppIntents` feature declares six intents exposed to Siri/Shortcuts/Automator: clean developer caches, clean a category, get storage status, run scheduled cleanup, empty Trash, and reclaim orphaned AI & MCP memory (`CleanOrphanedAIAgentsIntent`). Mutating intents require system authentication. Each can be toggled in Settings → Automation. See [[Siri & Automation]].
 
 ## Root View
 

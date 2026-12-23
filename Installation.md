@@ -32,4 +32,8 @@ See [[Building from Source]].
 
 ## First Launch
 
-The app requests Full Disk Access on first run. This is required to scan system cache directories and read the user TCC database. Follow the instructions in the permissions dialog.
+The app requests Full Disk Access on first run to scan system cache directories and read the user TCC database. The permissions window displays the app icon so you can drag it directly into Full Disk Access, plus a **Show in Finder** button (on macOS 27.3, step 1 reflects that System Settings stops at Privacy & Security). Access is checked across six domains and reported as **Full**, **Partial**, or **None**.
+
+## Upgrading from an Earlier Version
+
+Because MacOSCleaner is ad-hoc signed, macOS can keep the previous Full Disk Access entry after an update. If access drops or shows **Partial** / **None**, select `MacOSCleaner` in **System Settings → Privacy & Security → Full Disk Access**, click `−`, and add it back. **Settings → General** mirrors both **Show in Finder** and this update note. On macOS 26+, removing another app from `/Applications` may also require **App Management** permission.

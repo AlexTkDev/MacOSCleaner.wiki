@@ -8,7 +8,7 @@ Everything is reviewed manually. Cleanup, App Uninstaller, Disk Space Analyzer, 
 
 ## Does it need Full Disk Access?
 
-Yes. Full Disk Access is required to scan system cache directories and read the user TCC database in [[Privacy Inspector]]. The app requests it on first launch. Without it, scanning is limited to user-accessible paths, and guidance is shown if access is later revoked.
+Yes. Full Disk Access is required to scan system cache directories and read the user TCC database in [[Privacy Inspector]]. `FDAAccessMatrix` checks Safari, Mail, Messages, iOS Backups, App Containers, and system TCC independently and reports **Full**, **Partial**, or **None**. The permissions window supports drag-and-drop and **Show in Finder**. Because the app is ad-hoc signed, if access drops after an update, remove the old entry with `−` in Full Disk Access and add it back. On macOS 26+, removing another app from `/Applications` may also require **App Management**.
 
 ## Does it collect data?
 
@@ -43,11 +43,23 @@ Yes, by default. Items removed by Cleanup, App Uninstaller, Disk Space Analyzer,
 
 ## How does the duplicate finder decide which file to keep?
 
-By default the "Keep Oldest" strategy keeps the file with the oldest modification date. You can switch to Keep Newest, select all, or override the selection per file. Only files with identical SHA-256 hashes are considered duplicates.
+By default the "Keep Oldest" strategy keeps the file with the oldest modification date. You can switch to Keep Newest, select all, or override the selection per file. Only files with identical SHA-256 hashes are considered duplicates. `APFSStorageIdentity` labels **APFS Clone** and **Hardlink** entries and counts `0 B` saved for shared blocks when only part of a group is selected. Before deletion, files are re-hashed, changed files are skipped, and at least one intact copy always stays.
 
 ## What are orphaned residuals?
 
-When an app is deleted, it often leaves behind preferences, caches, and support files. The orphan scanner finds these remnants, scores them by evidence (bundle ID, plist, containers, file patterns), and assigns a confidence tier. Only items scoring "Very Likely" are shown in results.
+When an app is deleted, it often leaves behind preferences, caches, and support files. The orphan scanner groups remnants by app, scores them by evidence, and assigns a confidence tier. **Guaranteed** and **Very Likely** start selected; **Possible** is visible and starts unchecked for manual review. `LeftoverReviewClassifier` and `VendorSharedData` keep licenses, saves, credentials, VM disks, documents, databases, and vendor-shared files unchecked with a stated reason.
+
+## What are AI & MCP Orphans in Process Manager?
+
+Lingering `node`, `bun`, `Python`, MCP server, and headless Chromium subprocesses left behind after closing a local AI coding session. MacOSCleaner detects them on demand inside **Processes** (reading only `argc/argv`, never `envp`) and shows a conditional **AI & MCP Orphans** filter pill only when matches exist. You can set the idle threshold (`2h` / `4h` / `8h` / `Never`, default `4h`) in **Settings → Processes** or run the **Reclaim Orphaned AI & MCP Memory** Shortcut.
+
+## Can I exclude folders from scans?
+
+Yes. In **Settings → Cleanup → Scan Exclusions**, add specific folders or volumes (or use presets for Mail, Messages, iOS Backups, and App Containers). Cleanup, Disk Space Analyzer, Duplicate Finder, and Uninstaller / Leftovers all honor the list.
+
+## What is Reset App Data in Uninstaller?
+
+An action that removes an app's selected caches, preferences, and containers while keeping the `.app` bundle, Dock icon, and installer receipt intact. It uses a separate confirmation dialog, shows a browser-data warning when applicable, and logs an entry in Cleanup History.
 
 ## What are project build artifacts?
 
@@ -71,7 +83,7 @@ Model weights downloaded by tools like Ollama or LM Studio are your personal dat
 
 ## Where does the app get its data about apps?
 
-From a bundled catalog (2,422 path definitions for 305 apps and 105 toolchains) plus live filesystem evidence. See [[Architecture]].
+From a bundled catalog (2,640 path definitions for 311 apps and 117 toolchains) plus live filesystem evidence. See [[Architecture]].
 
 ## Why do some network processes show `EPERM` in Privacy Inspector?
 

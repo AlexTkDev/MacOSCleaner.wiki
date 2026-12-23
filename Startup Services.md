@@ -23,9 +23,9 @@ For each item it reads the label, program path, arguments, and run conditions, a
 
 - **Load** — start the service now
 - **Unload** — stop the service now
-- **Enable/Disable** — enable or disable user agents and background monitors (`launchctl disable`/`bootout` + process termination)
+- **Enable/Disable** — enable or disable user agents and background monitors (`launchctl disable`/`bootout` + process termination). If a service or Login Item belongs to an app that is currently open, it is only disabled from launching at login (`launchctl disable`) and the open app is not closed
 - **Show in Finder** — reveal the plist file
-- **Delete** — remove a third-party service: `launchd` bootout, then the plist is moved to Trash (confirmation required; system services cannot be deleted)
+- **Delete** — remove a third-party service: `launchd` bootout (skipped if the app is currently open), then the plist is moved to Trash (confirmation required; system services cannot be deleted)
 
 Load, unload, and delete operations require confirmation and show permission prompts where needed.
 

@@ -56,9 +56,20 @@ Empties the macOS Trash:
 
 Parameters: Confirm Deletion, Dry Run Mode. Permanently empties the entire macOS Trash.
 
+### Reclaim Orphaned AI & MCP Memory
+
+Finds and terminates orphaned MCP servers, IDE workers, and optionally idle CLI AI agents (`CleanOrphanedAIAgentsIntent`):
+
+```text
+"Reclaim AI memory in [MacOSCleaner]"
+"Clean orphaned MCP servers with [MacOSCleaner]"
+```
+
+Parameters: `Include Idle CLI Agents` (default `false`), `Dry Run Mode` (default `false`). Uses the idle threshold from **Settings → Processes** and the process whitelist. When `Include Idle CLI Agents` is enabled, `SIGKILL` is disabled for that run. Reclaimed memory is logged to history.
+
 ## Authentication
 
-All mutating intents (`CleanDeveloperCachesIntent`, `CleanCategoryIntent`, `RunScheduledCleanupIntent`, `EmptyTrashIntent`) declare `.requiresAuthentication` — the system asks for your password or biometrics before running them.
+All mutating intents (`CleanDeveloperCachesIntent`, `CleanCategoryIntent`, `RunScheduledCleanupIntent`, `EmptyTrashIntent`, `CleanOrphanedAIAgentsIntent`) declare `.requiresAuthentication` — the system asks for your password or biometrics before running them.
 
 ## Settings
 
